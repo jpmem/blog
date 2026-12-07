@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+
+  
+  <title>アーカイブ: 2022 | Japan Microsoft Configuration Manager Support Team Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="日本マイクロソフトの Microsoft Configuration Manager &#x2F; WSUS サポート チームのブログです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Japan Microsoft Configuration Manager Support Team Blog">
+<meta property="og:url" content="https://jpmem.github.io/blog/archives/2022/index.html">
+<meta property="og:site_name" content="Japan Microsoft Configuration Manager Support Team Blog">
+<meta property="og:description" content="日本マイクロソフトの Microsoft Configuration Manager &#x2F; WSUS サポート チームのブログです。">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:author" content="Japan Microsoft Configuration Manager Support Team">
+<meta property="article:tag" content="MECM">
+<meta property="article:tag" content="WSUS">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="../../atom.xml" title="Japan Microsoft Configuration Manager Support Team Blog" type="application/atom+xml">
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../icons/favicon-16x16.png">
+    <link rel="manifest" href="../../icons/site.webmanifest">
+    <link rel="mask-icon" href="../../icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="msapplication-config" content="../../icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+  
+  
+    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  
+  
+<link rel="stylesheet" href="../../css/style.css">
+
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "pukpn4pxov");
+</script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="site-header-logo"></div>
+  <div id="site-header-blog-wrapper"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="../../index.html" id="logo">Japan Microsoft Configuration Manager Support Team Blog</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="../../index.html" id="subtitle">日本マイクロソフト Microsoft Configuration Manager / WSUS サポート チームのブログです。</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="../../index.html">Home</a>
+        
+          <a class="main-nav-link" href="https://jpmem.github.io/blog/mecm/20260302_01/">当ブログのアンケート</a>
+        
+          <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/jpintuneblog">JP Intune Support Team Blog</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/configmgrblog">US Configuration Manager Blog</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
+        
+        <a id="nav-search-btn" class="nav-icon" title="検索"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://jpmem.github.io/blog"></form>
+      </div>
+    </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main">
+  
+    <article id="post-wsus/2022-10-07_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-10-07_01/" class="article-date">
+  <time datetime="2022-10-06T15:00:00.000Z" itemprop="datePublished">2022-10-07</time>
+</a>
+    <!--  -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-10-07_01/">Window Server 2022 にて WSUS コンソールの言語表示が日本語にならない</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-10-07_01/" class="article-date-single">
+  <time datetime="2022-10-06T15:00:00.000Z" itemprop="datePublished">2022-10-07</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-10-07_01/" class="article-date-single">    
+    
+    <time datetime="2022-10-06T15:00:00.000Z" itemprop="dateUpdated">2022-10-07</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。WSUS サポート チームです。今回は、Windows Server 2022 における、WSUS コンソールの表示言語で確認された既知の不具合についてお伝えいたします。
+WSUS コンソールの表示言語についてWSUS コンソールは、OS の言語表示と同じ言語で表示されます。しかしながら、Windows Server 2022 では、2022 年 6 月以前の更新プログラム適用環境において、WSUS コンソールが英語表示のままとなる事象が確認されております。
+対処方法本事象は弊社既知の不具合として確認されており、本事象に対する修正を含む更新プログラム KB5014665 がリリースされております。この修正内容を含む更新プログラムを適用することにより、WSUS コンソールが、OS の言語表示に従って表示されます。
+2022 年 6 月 23 日セキュリティ以外の更新プロ...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-10-07_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-10-07_01/" data-id="cuidWvVu_AFyIRtuX1N432-qJ" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220930_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220930_01/" class="article-date">
+  <time datetime="2022-09-29T15:00:00.000Z" itemprop="datePublished">2022-09-30</time>
+</a>
+    <!--  -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220930_01/">CVE-2022-37972 Microsoft Endpoint Configuration Manager の脆弱性について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220930_01/" class="article-date-single">
+  <time datetime="2022-09-29T15:00:00.000Z" itemprop="datePublished">2022-09-30</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220930_01/" class="article-date-single">    
+    
+    <time datetime="2022-09-29T15:00:00.000Z" itemprop="dateUpdated">2022-09-30</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+本日は、米国時間 2022&#x2F;09&#x2F;20 (日本時間 2022&#x2F;09&#x2F;21) にリリースされた、Microsoft Endpoint Configuration Manager の脆弱性について取り上げます。  
+Title : Microsoft Endpoint Configuration Manager Spoofing Vulnerability　CVE-2022-37972URL : https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-37972  
+
+対処方法こちらの脆弱性は KB15599094 を適用することで対処することが出来ます。  
+Title : Microsof...
+        <p class="article-more-link">
+          <a href="../../mecm/20220930_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220930_01/" data-id="cuidyFGgkkCQSoSDgu8CCIe1O" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220908_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220908_01/" class="article-date">
+  <time datetime="2022-09-07T15:00:00.000Z" itemprop="datePublished">2022-09-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220908_01/">MECM パッケージで Microsoft Defender 定義更新ファイルを展開 ~使い方シリーズ~</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220908_01/" class="article-date-single">
+  <time datetime="2022-09-07T15:00:00.000Z" itemprop="datePublished">2022-09-08</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220908_01/" class="article-date-single">    
+    
+    <time datetime="2022-09-07T15:00:00.000Z" itemprop="dateUpdated">2022-09-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+使い方シリーズ、今回はパッケージ機能を使って Microsoft Defender の定義更新ファイルを展開する手順をステップバイステップで解説致します。万が一、ソフトウェア更新プログラムの機能を使って定義更新ファイルが配れない場合の暫定対処作として役立ちます。ぜひ確認してみてください。  
+1. 定義更新ファイルのダウンロードまず最初に今回適用を行いたい定義更新ファイル（mpam-fe.exe）をダウンロードします。※ ご利用の環境に合わせてダウンロードするファイルをご選択くださいますようお願い申し上げます。
+　　https://www.microsoft.com/en-us/wdsi/defenderupdates
+例えば Windows 11 の Microsoft Defender の定義...
+        <p class="article-more-link">
+          <a href="../../mecm/20220908_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220908_01/" data-id="cuid_Xk1KrK_Kve6DZdz0dLsJ" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220722_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220722_01/" class="article-date">
+  <time datetime="2022-07-21T15:00:00.000Z" itemprop="datePublished">2022-07-22</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220722_01/">ハードウェア インベントリで HKLM 配下の特定のレジストリを収集する ～使い方シリーズ～</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220722_01/" class="article-date-single">
+  <time datetime="2022-07-21T15:00:00.000Z" itemprop="datePublished">2022-07-22</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220722_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-21T15:00:00.000Z" itemprop="dateUpdated">2022-07-22</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+使い方シリーズ、今回はハードウェア インベントリで HKLM 配下の特定のレジストリを収集する方法についてご案内いたします。特定のレジストリ値を収集して、管理コンソールやレポートで確認したいという場合に本手順をお役立ていただけますと幸いです。
+想定シナリオ以下のレジストリ値を収集して、値が 2 のデバイスを抽出することを目的とします。
+12キー：HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters値  ：DisableIPSourceRouting (REG_DWORD)
+
+他のレジストリ値についても、mof ファイルをレジストリ値に応じてカスタマイズすることで収集可能ですのでお試しください。
+手順以下の流れで手...
+        <p class="article-more-link">
+          <a href="../../mecm/20220722_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220722_01/" data-id="cuidFlaGmy0guEqLOAMi_IC2l" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220721_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220721_01/" class="article-date">
+  <time datetime="2022-07-20T15:00:00.000Z" itemprop="datePublished">2022-07-21</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220721_01/">MECM 管理コンソールでレポートが実行できない事象について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220721_01/" class="article-date-single">
+  <time datetime="2022-07-20T15:00:00.000Z" itemprop="datePublished">2022-07-21</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220721_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-20T15:00:00.000Z" itemprop="dateUpdated">2022-07-21</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+今回は MECM 管理コンソールでレポートが実行できない事象についてご案内いたします。 
+事象MECM コンソールをインストールしたマシンにおいて、Microsoft ReportViewer 2010 SP1 Redistributable をアンインストールした場合、MECM 管理コンソールより、レポートを実行しても実行できない事象が発生します。この事象が発生した場合、以下のログが記録されます。
+&lt;MECM コンソール インストール フォルダー&gt;\AdminConsole\AdminUILog\SmsAdminUI.log
+123456789System.IO.FileNotFoundExceptionCould not load file or assembly &#x27;Mi...
+        <p class="article-more-link">
+          <a href="../../mecm/20220721_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220721_01/" data-id="cuidrrHGxtnQhkgR5zwn1Fs7B" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220714_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220714_01/" class="article-date">
+  <time datetime="2022-07-13T15:00:00.000Z" itemprop="datePublished">2022-07-14</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220714_01/">Configuration Manager から更新プログラムを配信する際の再起動通知の動作について (2022 新版)</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220714_01/" class="article-date-single">
+  <time datetime="2022-07-13T15:00:00.000Z" itemprop="datePublished">2022-07-14</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220714_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-13T15:00:00.000Z" itemprop="dateUpdated">2022-07-14</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チーム青木です。本記事では、Configuration Manager から更新プログラム配信時の再起動動作についてご紹介いたします。また、本記事は以下の記事の新版となります。  
+Title : Configuration Manager から更新プログラムを配信する際の再起動動作についてURL : https://jpmem.github.io/blog/mecm/20180719_01/  
+Configuration Manager から更新プログラムを展開する際に、Configuration Manager で再起動を抑制させる&#x2F;再起動させる設定のお役立て情報おまとめいたしました。また、新版では再起動通知の動作についてもご紹介しております。   
+再起動を抑制する場合展開設定時に [デバイスの再...
+        <p class="article-more-link">
+          <a href="../../mecm/20220714_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220714_01/" data-id="cuidxKbPrgUuyqGJP1hYYY_hh" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220713_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220713_01/" class="article-date">
+  <time datetime="2022-07-12T15:00:00.000Z" itemprop="datePublished">2022-07-13</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220713_01/">Microsoft Endpoint Configuration Manager におけるピアキャッシュ機能について - その 2 (動作編)</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220713_01/" class="article-date-single">
+  <time datetime="2022-07-12T15:00:00.000Z" itemprop="datePublished">2022-07-13</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220713_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-12T15:00:00.000Z" itemprop="dateUpdated">2022-07-13</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チーム青木です。  
+MECM からのコンテンツの配布の際に、ネットワークの負荷を軽減できるピアキャッシュ機能は実際にどのような動作となっているのか、ログの抜粋と共にご紹介させていただきます。本ブログは以下ブログのシリーズ第 2 弾です。ピアキャッシュの概要については以下ブログをご参考にしてくださいませ。  
+Title : System Center Configuration Manager における BranchCache、ピアキャッシュ機能について - その 1 (概要編)URL : https://jpmem.github.io/blog/mecm/20180911_01/  
+ピアキャッシュを有効にして、コンテンツを展開した場合のログの解説ピアキャッシュが有効の場合のログを抜粋し、実際にどのような動作が...
+        <p class="article-more-link">
+          <a href="../../mecm/20220713_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220713_01/" data-id="cuidvLYPUgX61V9kaBGJoG3Ee" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-07-07_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-07-07_01/" class="article-date">
+  <time datetime="2022-07-06T15:00:00.000Z" itemprop="datePublished">2022-07-07</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-07-07_01/">WSUS の仕組み レポート編</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-07-07_01/" class="article-date-single">
+  <time datetime="2022-07-06T15:00:00.000Z" itemprop="datePublished">2022-07-07</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-07-07_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-06T15:00:00.000Z" itemprop="dateUpdated">2022-07-07</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。WSUS サポート チームです。
+今回は、WSUSのレポートの仕組みについて、ご紹介していきたいと思います。WSUS ではクライアントから状態レポートが報告され、それをもとにクライアントの更新プログラムの適用状況などを把握することができますが、その仕組みの理解やレポートが報告されていないときなどのトラブルシューティングの際に、お役立ていただける情報となっていますので是非ご一読ください！  
+WSUS の仕組みWSUS にクライアントからレポートが送られるときの流れは以下の通りです。    
+
+クライアントが次の処理を実施（更新プログラムの検出、ダウンロード、インストール）  
+その結果をもとに状態レポートが WSUS へ送信される  
+WSUSが状態レポートを受け取る
+
+解説  
+
+クライアントが次の処理を実施（更新プログラムの検出、ダウンロード、インストール）各処理...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-07-07_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-07-07_01/" data-id="cuidlMvuLxFyUn0zYuuwtLH72" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220706_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220706_01/" class="article-date">
+  <time datetime="2022-07-05T15:00:00.000Z" itemprop="datePublished">2022-07-06</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220706_01/">MECM 自動展開規則 ~使い方シリーズ~</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220706_01/" class="article-date-single">
+  <time datetime="2022-07-05T15:00:00.000Z" itemprop="datePublished">2022-07-06</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220706_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-05T15:00:00.000Z" itemprop="dateUpdated">2022-07-06</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+使い方シリーズ、今回は自動展開規則の設定方法をステップバイステップで解説致します。設定方法がよくわからない方、今の設定を見直したい方はぜひ確認してみてください。  
+事前準備自動展開規則を作成する前に、必要となる準備を行います。  
+1.自動展開規則を展開するデバイス コレクションを作成します。2.自動展開規則で使用する展開パッケージを新規に作成する場合には、事前に共有フォルダーを作成しておく必要がございます。任意のパスにフォルダーを作成の上、共有設定を行ってください。
+自動展開規則の作成手順1.MECM 管理コンソールを開き [ソフトウェア ライブラリ] &gt; [概要] &gt; [ソフトウェア更新プログラム] &gt; [自動展開規則] の順に開き、リボン上の [自動展開規則の作成] をク...
+        <p class="article-more-link">
+          <a href="../../mecm/20220706_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220706_01/" data-id="cuidfZthjzbwHyGY34-PezTGs" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220702_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220702_01/" class="article-date">
+  <time datetime="2022-07-03T15:00:00.000Z" itemprop="datePublished">2022-07-04</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220702_01/">通常の機能更新プログラムとイネーブルメント パッケージ、どちらを展開するべき？</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220702_01/" class="article-date-single">
+  <time datetime="2022-07-03T15:00:00.000Z" itemprop="datePublished">2022-07-04</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220702_01/" class="article-date-single">    
+    
+    <time datetime="2022-07-03T15:00:00.000Z" itemprop="dateUpdated">2022-07-04</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート 山田です。  
+今回は MECM や WSUS で、Windows 10 の OS を 21H2 や 22H2 などへアップグレードしたい場合、通常の機能更新プログラムとイネーブルメント パッケージのどちらを展開、承認するべきか解説させていただきます。  
+イネーブルメント パッケージとは？Windows 10 1903 と 1909、2004 ～ 22H2 は共通のコア オペレーティング システムを使用しています。そのため、このイネーブルメント パッケージを展開するだけで、手軽に機能更新プログラムを適用できます。通常の機能更新プログラムは数 GB ほどの大きい容量ですが、イネーブルメント パッケージは数十 KB ほどのため、ネットワークもひっ迫することなく機能更新が行えるため、とても便利です。  
+通常の機能更新...
+        <p class="article-more-link">
+          <a href="../../mecm/20220702_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220702_01/" data-id="cuida4X2LuafXFvMckjhUsJCY" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220610_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220610_01/" class="article-date">
+  <time datetime="2022-06-09T15:00:00.000Z" itemprop="datePublished">2022-06-10</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220610_01/">パッケージ展開機能による Configuration Manager クライアント エージェントのバージョンアップ方法</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220610_01/" class="article-date-single">
+  <time datetime="2022-06-09T15:00:00.000Z" itemprop="datePublished">2022-06-10</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220610_01/" class="article-date-single">    
+    
+    <time datetime="2022-06-09T15:00:00.000Z" itemprop="dateUpdated">2022-06-10</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+Configuration Manager では、Configuration Manager クライアント エージェントのバージョン アップ方法が複数ございます。自動クライアント アップグレードという機能が用意されておりますが、事前にテスト可能なコレクションは 1 つしか指定することはできず、その後にサイト全体へアップグレードを行うため、もう少し小刻みにバージョン アップをしたいというニーズがあることを、サポート インシデントを通してご要望頂くことがございます。そこで今回は、パッケージ展開機能を利用する方法についてご紹介いたします。  
+目次A. パッケージとプログラムの作成B. パッケージの展開C. 展開結果の確認  
+A. パッケージとプログラムの作成
+プライマリ サイト サーバー上で、事前に...
+        <p class="article-more-link">
+          <a href="../../mecm/20220610_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220610_01/" data-id="cuidvu3mqztpcCwUN7WnjPPNW" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220608_02" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220608_02/" class="article-date">
+  <time datetime="2022-06-07T15:00:00.000Z" itemprop="datePublished">2022-06-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220608_02/">MECM パッケージとアプリケーションどっちを使うべき？違いを解説！</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220608_02/" class="article-date-single">
+  <time datetime="2022-06-07T15:00:00.000Z" itemprop="datePublished">2022-06-08</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220608_02/" class="article-date-single">    
+    
+    <time datetime="2022-06-07T15:00:00.000Z" itemprop="dateUpdated">2022-06-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+今回は MECM のパッケージとアプリケーションの違いを解説させていただきます。これから展開を行いたいコンテンツがどちらを使えば要望にマッチするのか意識しながら確認してみてください。  
+実行タイミングの違いパッケージとアプリケーションとで実行タイミングに大きな違いがありますのでそれぞれ解説させていただきます。  
+※ なお、これから解説を行う実行タイミングは 「必須」展開を前提 としております。「利用可能」展開の場合には、展開後のクライアント端末上のソフトウェア センターからのユーザー操作により実行されます。  
+パッケージの実行タイミングパッケージでは明確に実行のタイミングを指定することができます。「何時何分に実行したい」などの要件が明確な場合にはパッケージの使用を検討しましょう。  
+
+また...
+        <p class="article-more-link">
+          <a href="../../mecm/20220608_02/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220608_02/" data-id="cuidgChxBACGWfOG-tm6Xgul2" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-06-08_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-06-08_01/" class="article-date">
+  <time datetime="2022-06-07T15:00:00.000Z" itemprop="datePublished">2022-06-08</time>
+</a>
+    <!--  -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-06-08_01/">「削除の承認」が Windows 10 2004 以降 / Windows 11 のクライアントに反映されない事象について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-06-08_01/" class="article-date-single">
+  <time datetime="2022-06-07T15:00:00.000Z" itemprop="datePublished">2022-06-08</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-06-08_01/" class="article-date-single">    
+    
+    <time datetime="2022-06-07T15:00:00.000Z" itemprop="dateUpdated">2022-06-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        2022&#x2F;06&#x2F;08 初版公開2023&#x2F;07&#x2F;06 更新 UUP 更新プログラム対応に伴い、誠に恐縮ながら、Windows 10 2004 以降 &#x2F; Windows 11 向けの累積更新プログラムにおいて [削除の承認] はグレーアウトとなり、非対応となりました。
+みなさま、こんにちは。WSUS サポート チームです。
+今回は WSUS で 「削除の承認」 を設定しても  Windows 10 2004 以降 &#x2F; Windows 11 のクライアントに反映されない事象についてご紹介します。
+事象の概要WSUS サーバー上で更新プログラムの 「削除の承認」 を実施しても、 Windows 10 2004 以降 &#x2F; Windows 11 のクライアントで更新プログラムのアンインストールが行われません。
+回避策現時点で本動作の...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-06-08_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-06-08_01/" data-id="cuid7fM8DyNxlNnbDid9J0r_-" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-06-06_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-06-06_01/" class="article-date">
+  <time datetime="2022-06-05T15:00:00.000Z" itemprop="datePublished">2022-06-06</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-06-06_01/">WSUS の仕組み ダウンロード編</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-06-06_01/" class="article-date-single">
+  <time datetime="2022-06-05T15:00:00.000Z" itemprop="datePublished">2022-06-06</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-06-06_01/" class="article-date-single">    
+    
+    <time datetime="2022-06-05T15:00:00.000Z" itemprop="dateUpdated">2022-06-06</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。WSUS サポート チームです。
+今回は、WSUS の仕組みについて、少し掘り下げてご紹介していきたいと思います。WSUS は更新プログラムをクライアントへ配信できる機能であることはご存じの方も多いかと思いますが、どのような過程を経て更新プログラムがクライアントに取得されるかご存じでしょうか。仕組みの理解やトラブルシューティング時にもお役立ていただけるとなっておりますのでぜひご一読ください！
+WSUS の仕組みWSUS からクライアントが更新プログラムを取得するまでの流れ配下の通りです。（既定動作）
+
+WSUS 同期
+更新プログラムの承認
+クライアントが承認情報を取得
+
+解説
+
+WSUS 同期 WSUS は、更新プログラムを同期させる際に、カタログ情報と呼ばれるメタデータをダウンロードします。 この時、更新プログラムのコンテンツ ファイルと呼ばれる実体ファイルはダウン...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-06-06_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-06-06_01/" data-id="cuid5mDd2OQUZitgn9tJagchh" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220529_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220529_01/" class="article-date">
+  <time datetime="2022-05-28T15:00:00.000Z" itemprop="datePublished">2022-05-29</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220529_01/">MEM における共同管理のよくある質問 (FAQ) とトラブルシューティング</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220529_01/" class="article-date-single">
+  <time datetime="2022-05-28T15:00:00.000Z" itemprop="datePublished">2022-05-29</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220529_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-28T15:00:00.000Z" itemprop="dateUpdated">2022-05-29</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+本日は、Microsoft Endpoint Manager　(MEM) が提供する共同管理 のよくある質問 (FAQ)、およびよくあるトラブルシューティング方法についてご案内いたします。なお、本記事は随時アップデートされる予定です。
+よくある質問 (FAQ)共同管理の利用条件Intune と MECM の組み合わせ以外で共同管理は構成できるか大変申し訳ございませんが、他ベンダー様の製品と弊社製品での組み合わせにおける共同管理は構成できません。なお、他社 MDM 製品と MECM クライアントが同居している状態は以下でご案内している「共存」状態となりますのでご留意ください。
+Configuration Manager (CM) における共存状態についてhttps://jpmem.github.io...
+        <p class="article-more-link">
+          <a href="../../mecm/20220529_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220529_01/" data-id="cuidWEGHbSRp_wFWpqck6ZCw1" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/" rel="tag">共同管理</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-05-23_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-05-23_01/" class="article-date">
+  <time datetime="2022-05-22T15:00:00.000Z" itemprop="datePublished">2022-05-23</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-05-23_01/">WSUS コンソールが全く開かなくなってしまった！ WsusPool の停止とは</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-05-23_01/" class="article-date-single">
+  <time datetime="2022-05-22T15:00:00.000Z" itemprop="datePublished">2022-05-23</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-05-23_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-22T15:00:00.000Z" itemprop="dateUpdated">2022-05-23</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。今回は、 WSUS コンソールが全く開かず、以下のような接続エラーがでてしまっているときにご一読いただきたい WsusPoolの停止 についてご紹介します。   
+WSUS コンソールが全く開かなくなってしまった！WSUS は、 IIS の WsusPool を介してデータベースへアクセスする仕組みになっています。WsusPool は、IIS のアプリケーション プールであり、IIS のワーカープロセス (w3wp.exe) として動作しますので、以下のように IIS マネージャーから WsusPool の動作状況を確認できます。 
+その為、 Windows Internal Database や SQL Server などデータベース サービスが動作しているにも関わらず、 WSUS コンソールが全く開かず上記のような接続エラーとなっ...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-05-23_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-05-23_01/" data-id="cuidgr99AX7zELXHPUyrngqkb" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220522_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220522_01/" class="article-date">
+  <time datetime="2022-05-21T15:00:00.000Z" itemprop="datePublished">2022-05-22</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220522_01/">クラウド管理ゲートウェイ (CMG) の監視と運用</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220522_01/" class="article-date-single">
+  <time datetime="2022-05-21T15:00:00.000Z" itemprop="datePublished">2022-05-22</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220522_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-21T15:00:00.000Z" itemprop="dateUpdated">2022-05-22</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+本日は、クラウド管理ゲートウェイ (CMG) の監視と運用についてご案内させていただきます。CMG は クラウド上の PaaS 形式で提供されるサービスのため、必要な監視・運用作業は非常に少ないものとなっております。
+CMG の監視下記 Docs でご案内しております。CMG では CPU やメモリ使用量の監視は必要なく、主にトラフィック、コンテンツ、ログ状態を監視することになります。
+CMG を監視するhttps://docs.microsoft.com/ja-jp/mem/configmgr/core/clients/manage/cmg/monitor-clients-cloud-management-gateway
+トラフィック監視Docs でご案内している通り、以下にて CMG のトラフ...
+        <p class="article-more-link">
+          <a href="../../mecm/20220522_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220522_01/" data-id="cuidRcrnvEIlis8uEd9IBG6iS" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220520_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220520_01/" class="article-date">
+  <time datetime="2022-05-19T15:00:00.000Z" itemprop="datePublished">2022-05-20</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220520_01/">MECM 環境下のクライアントにおける [更新プログラムのチェック] の動作について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220520_01/" class="article-date-single">
+  <time datetime="2022-05-19T15:00:00.000Z" itemprop="datePublished">2022-05-20</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220520_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-19T15:00:00.000Z" itemprop="dateUpdated">2022-05-20</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。
+今回は Microsoft Endpoint Configuration Manager (以下 MECM) 環境下において、クライアント側で [Windows の設定] - [Windows Update] - [更新とセキュリティ] - [更新プログラムのチェック] をクリックした際の動作についてご紹介いたします。
+
+MECM 環境下のクライアントで、[更新プログラムのチェック] をクリックすると、MECM から展開した更新プログラムを受け取れるの？いいえ。受け取れません。Windows の更新とセキュリティでの [更新プログラムのチェック] のクリックしますと、クライアントが ソフトウェア更新ポイントの役割が追加されたサーバーにインストールした WSUS に対し WSUS コンソールで承認された...
+        <p class="article-more-link">
+          <a href="../../mecm/20220520_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220520_01/" data-id="cuidLv5WrLyN5G8cVTDJvtPqE" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220519_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220519_01/" class="article-date">
+  <time datetime="2022-05-18T15:00:00.000Z" itemprop="datePublished">2022-05-19</time>
+</a>
+    <!--  -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220519_01/">Configuration Manager で削除された機能について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220519_01/" class="article-date-single">
+  <time datetime="2022-05-18T15:00:00.000Z" itemprop="datePublished">2022-05-19</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220519_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-18T15:00:00.000Z" itemprop="dateUpdated">2022-05-19</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+Configuration Manager では バージョン アップにより、新機能の実装や、機能の修正が行われておりますが、機能の削除も行われております。今回は、Configuration Manager で削除された機能について、弊社公開情報を基に整理いたしましたのでご紹介いたします。
+※ 本記事は バージョン 2203 (Microsoft Endpoint Configuration Manager 2203) までの情報を整理し、作成いたしました。　 今後、削除予定の機能 (推奨されない機能) の一覧 ならびに 最新情報につきましては、以下の弊社公開情報をご参照くださいますよう、お願いいたします。
+(本記事のベースとなる弊社公開情報) Configuration Managerの削除および...
+        <p class="article-more-link">
+          <a href="../../mecm/20220519_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220519_01/" data-id="cuid_VKgXkGh4yNyS5K3yXXD-" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-05-18_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-05-18_01/" class="article-date">
+  <time datetime="2022-05-17T15:00:00.000Z" itemprop="datePublished">2022-05-18</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-05-18_01/">WSUS でクライアントが正常に認識されない SusClientID の重複とは</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-05-18_01/" class="article-date-single">
+  <time datetime="2022-05-17T15:00:00.000Z" itemprop="datePublished">2022-05-18</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-05-18_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-17T15:00:00.000Z" itemprop="dateUpdated">2022-05-18</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。WSUS サーバーに正常にアクセス可能な状態のソース PC からインストールイメージを作成し、ほかの PC にイメージを展開して建てた端末について、 WSUS 　サーバー側へ接続した際に、クライアントが表示されたりされなかったりといったように正常に認識されなくなる事象が発生することがございます。今回はそのような事象がなぜ起こるのか対処方法を含めご紹介していきたいと思います。
+SusClientID の重複とはWSUS サーバーはクライアントを SusClientID という一意の ID で識別しています。この SusClientID は、sysprep &#x2F;generalize コマンドを実行し一般化することでリセットされますが、sysprep &#x2F;generalize コマンドを実行をしていないマスターイメージをもと...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-05-18_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-05-18_01/" data-id="cuid5dX11JI55qon9QjOjDpYv" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220511_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220511_01/" class="article-date">
+  <time datetime="2022-05-10T15:00:00.000Z" itemprop="datePublished">2022-05-11</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220511_01/">ccmcache フォルダー配下のキャッシュ クリア方法</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220511_01/" class="article-date-single">
+  <time datetime="2022-05-10T15:00:00.000Z" itemprop="datePublished">2022-05-11</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220511_01/" class="article-date-single">    
+        
+    <time datetime="2026-08-26T00:00:00.000Z" itemprop="lastupdate">2026-08-26</time>    
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。
+Configuration Manager を利用したアプリケーションや更新プログラムの配布運用をされているなかで、管理対象クライアントに対して過去配布したコンテンツを一括で削除されたいと思われたことはございませんか？また、クライアント設定で指定したクライアント キャッシュのサイズを超過していることがあると不思議に思われたことはありませんか？今回は、クライアント キャッシュの動作と管理対象デバイスへ配布したコンテンツをサーバーから一括で削除する方法についてご紹介させていただきます。
+管理対象デバイスにコンテンツ（アプリケーション、パッケージや更新プログラム　など）を展開すると、管理対象デバイスはクライアント キャッシュ（ccmcache フォルダー）にコンテンツのダウンロードを行います。クライアント ...
+        <p class="article-more-link">
+          <a href="../../mecm/20220511_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220511_01/" data-id="cuidDlgR6knv8AwVAKeLF4QTl" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-05-09_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-05-09_01/" class="article-date">
+  <time datetime="2022-05-08T15:00:00.000Z" itemprop="datePublished">2022-05-09</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-05-09_01/">WSUS メンテナンスガイド新版</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-05-09_01/" class="article-date-single">
+  <time datetime="2022-05-08T15:00:00.000Z" itemprop="datePublished">2022-05-09</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-05-09_01/" class="article-date-single">    
+    
+    <time datetime="2022-05-08T15:00:00.000Z" itemprop="dateUpdated">2022-05-09</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。今回は、 WSUS でご実施いただきたいメンテナンスについてご紹介します。長期運用や利用状況に従って、 WSUS のパフォーマンスは低下してしまいます。WSUS を安定稼働させるためには日頃のメンテナンスが非常に重要となります為、ご利用環境での定期的な実施をご検討ください。
+具体的には、下記の C と E と F が定期的な実施が必要でございます。また、A と B は一度きりの作業です。D は、C を定期的に実施していましてもパフォーマンスが改善しない場合に実施を検討頂ければと存じます。
+A. IIS チューニング設定B. カスタム インデックスの追加C. WSUS DB インデックスの再構成D. データベースの統計情報の更新とインデックスの再構築E. 不要な更新プログラムを「拒否済み」にするF. WSUS のクリーンアップ ウィザー...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-05-09_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-05-09_01/" data-id="cuidQAqPwdc-TJ-6qJ306Urbr" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220501_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220501_01/" class="article-date">
+  <time datetime="2022-04-30T15:00:00.000Z" itemprop="datePublished">2022-05-01</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220501_01/">クラウド管理ゲートウェイ (CMG) の構築手順例</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220501_01/" class="article-date-single">
+  <time datetime="2022-04-30T15:00:00.000Z" itemprop="datePublished">2022-05-01</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220501_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-30T15:00:00.000Z" itemprop="dateUpdated">2022-05-01</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+本日は、クラウド管理ゲートウェイ (CMG) の構築手順例をご案内させていただきます。
+なお、本記事の画面は Micorosoft Endpoint Manager Configuration Manager  (MECM) Current Branch (CB) 2203 のものです。他の Version では画面が異なる場合があります。
+前提条件本構築例は以下の条件を前提としています。なお、以下で上げられている内容は CMG の設計段階で定めておくと良いでしょう。
+
+仮想マシン スケールセットを利用する。
+数台のクライアントを管理する、ラボ環境としてのクラウド管理ゲートウェイ (CMG) を構築する。ラボ環境のため可用性は考慮しない。
+上記のため、CMG は東日本リージョンに B2S インスタ...
+        <p class="article-more-link">
+          <a href="../../mecm/20220501_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220501_01/" data-id="cuid3AFhmNtRnywkncBvDEPq7" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E6%A7%8B%E7%AF%89%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" rel="tag">構築マニュアル</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220426_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220426_01/" class="article-date">
+  <time datetime="2022-04-25T15:00:00.000Z" itemprop="datePublished">2022-04-26</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220426_01/">Configuration Manager の自動展開規則と WSUS の自動承認規則について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220426_01/" class="article-date-single">
+  <time datetime="2022-04-25T15:00:00.000Z" itemprop="datePublished">2022-04-26</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220426_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-25T15:00:00.000Z" itemprop="dateUpdated">2022-04-26</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        皆様こんにちは。Configuration Manager サポート チームです。今回は Configuration Manager の自動展開規則と WSUS の自動承認規則について各々概要を紹介いたします。  
+自動展開規則と自動承認規則は双方ともに、新たに Configuration Manager 及び WSUS に同期した更新プログラムをクライアントへ自動的に展開する方法として用意された機能でございます。
+Configuration Manager の自動展開規則についてConfiguration Manager の自動展開規則の機能を利用しますと、Windows OS 向けにリリースされた更新プログラムや Microsoft Defender の定義ファイルをクライアント コンピューターに自動的に展開することができます。
+
+自動展開規則は、Configuration Manag...
+        <p class="article-more-link">
+          <a href="../../mecm/20220426_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220426_01/" data-id="cuid00akSlBH-vK8ZE2pjL6W3" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-04-22_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-04-22_01/" class="article-date">
+  <time datetime="2022-04-21T15:00:00.000Z" itemprop="datePublished">2022-04-22</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-04-22_01/">Chromium Edge 更新プログラムを WSUS で配布する方法</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-04-22_01/" class="article-date-single">
+  <time datetime="2022-04-21T15:00:00.000Z" itemprop="datePublished">2022-04-22</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-04-22_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-21T15:00:00.000Z" itemprop="dateUpdated">2022-04-22</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。
+長年皆様にご愛用いただいた Internet Explore のサポートの終了が 2022 年 6 月 15 日に予定されていることが発表されました。それに伴い、 Chromium Edge 更新プログラムを WSUS から配信したいとのお問い合わせも増えてきております。そこで、今回は WSUS から Chromium Edge へ更新プログラムを配信する方法をご紹介します。  
+( ※ Internet Explore のサポートの終了については、こちらから最新情報、 Q&amp;A などをご確認ください。)Internet Explorer 11 デスクトップ アプリのサポート終了へ! IE モードへの移行を進めましょう!Internet Explorer 11 desktop app retirement FAQ  
+WSUS...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-04-22_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-04-22_01/" data-id="cuiddsP3FQJ9_Y4I1oOrAro2j" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220421_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220421_01/" class="article-date">
+  <time datetime="2022-04-20T15:00:00.000Z" itemprop="datePublished">2022-04-21</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220421_01/">MECM パッケージの再実行の設定方法について解説！</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220421_01/" class="article-date-single">
+  <time datetime="2022-04-20T15:00:00.000Z" itemprop="datePublished">2022-04-21</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220421_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-20T15:00:00.000Z" itemprop="dateUpdated">2022-04-21</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームの草刈です。  
+今回は多くの方が誤解しやすいパッケージの再実行について解説致します。  
+パッケージを再実行させる時のポイントポイントは「再実行の動作」の設定だけでは再実行はされない、という点です。実は「割り当てスケジュール」により繰り返し実行するように設定する必要があります。  
+一度覚えてしまえば後はご利用のニーズに応じて「割り当てスケジュール」、「再実行の動作」を組み合わせてパッケージ機能を利用することができるうようになりますので、パッケージ実行の概要や各設定箇所について解説させていただきます。  
+  
+パッケージ実行の概要についてパッケージを展開した際に、端末側で実行されるタイミングは展開設定によって決定されます。  
+必須展開の場合  
+必須展開の場合には [スケジュール] にて設定した [割当...
+        <p class="article-more-link">
+          <a href="../../mecm/20220421_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220421_01/" data-id="cuidXupfpCY_4AsvK-3i4FX1f" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220419_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220419_01/" class="article-date">
+  <time datetime="2022-04-18T15:00:00.000Z" itemprop="datePublished">2022-04-19</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220419_01/">Configuration Manager で資産管理台帳のカスタム レポートを作成する</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220419_01/" class="article-date-single">
+  <time datetime="2022-04-18T15:00:00.000Z" itemprop="datePublished">2022-04-19</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220419_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-18T15:00:00.000Z" itemprop="dateUpdated">2022-04-19</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。今回は Microsoft Endpoint Configuration Manager (以下 Configuration Manager) でカスタム レポートを作成する手順をご案内します。
+例として、資産管理台帳 ということでパソコンの所持ユーザーに紐づくマシン名と、管理者の部署名も表示するというものを作成します。Configuration Manager の情報が格納されている SQL Server データベースの基礎知識などもカバーしますので、これから Configuration Manager で様々な情報を管理されたいという方は是非ともご参考ください。  
+サンプルだとマシン数も少なく、機種名が仮想環境のため見栄えがしませんが、以下のようなレポートを作成します。
+ステップ 1: [Acti...
+        <p class="article-more-link">
+          <a href="../../mecm/20220419_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220419_01/" data-id="cuidJ9QN7WHl3g0GHtkUtqLf2" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220418_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220418_01/" class="article-date">
+  <time datetime="2022-04-17T15:00:00.000Z" itemprop="datePublished">2022-04-18</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/">OS 展開</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220418_01/">MECM クライアントがインストールされた PC でマスター イメージを新規取得・再取得する手順</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220418_01/" class="article-date-single">
+  <time datetime="2022-04-17T15:00:00.000Z" itemprop="datePublished">2022-04-18</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220418_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-17T15:00:00.000Z" itemprop="dateUpdated">2022-04-18</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+今回は Microsoft Endpoint Configuration Manager (以下 MECM) クライアント エージェントがインストールされた PC で、マスター イメージを新規取得するシナリオと、再取得するシナリオの手順をまとめてご紹介します。
+※本記事は、以下の 2 つの過去記事を最新の情報をもとに取り纏めたものとなります。System Center Configuration Manager クライアントがインストールされた PC でマスター イメージを再取得する手順System Center Configuration Manager クライアントがインストールされた PC でマスター イメージを取得する手順 (ワークグループ対応版)
+MECM クライアントは、端末に一意の情...
+        <p class="article-more-link">
+          <a href="../../mecm/20220418_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220418_01/" data-id="cuidCZtPNaR8DFqZ800ty0QjK" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220414_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220414_01/" class="article-date">
+  <time datetime="2022-04-13T15:00:00.000Z" itemprop="datePublished">2022-04-14</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220414_01/">IP サブネット境界設定の考え方</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220414_01/" class="article-date-single">
+  <time datetime="2022-04-13T15:00:00.000Z" itemprop="datePublished">2022-04-14</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220414_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-13T15:00:00.000Z" itemprop="dateUpdated">2022-04-14</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+本日は、IP サブネット境界設定について簡単に解説させていただきます。
+なお、本記事の画面は Micorosoft Endpoint Manager Configuration Manager  (MECM) Current Branch (CB) 2111 のものです。他の Version では画面が異なる場合があります。
+IP サブネット境界を設定する際、以下の画面をご覧になるかと存じます。
+
+この画面の赤枠の文章を見て、「どういうことだろう･･･」と思われた方も多いかと存じます。 
+これは、「MECM のサブネット境界判定においては、ネットワーク IP アドレスや サブネット マスク アドレスは使われず、それらから割り出された、サブネット ID のみが使われる」ということを示します。
+上の文...
+        <p class="article-more-link">
+          <a href="../../mecm/20220414_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220414_01/" data-id="cuidYU8WdHx-P5f9iKZFZSJAG" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220408_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220408_01/" class="article-date">
+  <time datetime="2022-04-07T15:00:00.000Z" itemprop="datePublished">2022-04-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220408_01/">クライアント設定が適用されない！確認すべき 3 つのポイント</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220408_01/" class="article-date-single">
+  <time datetime="2022-04-07T15:00:00.000Z" itemprop="datePublished">2022-04-08</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220408_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-07T15:00:00.000Z" itemprop="dateUpdated">2022-04-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。  
+今回はクライアント設定がクライアント上で適用されない時に確認すべき 3 つのポイントについて解説致します。  
+1.管理コンソールの設定を確認しようまずはデバイスに意図したクライアント設定が展開されているのかを確認しましょう。クライアント設定には「優先順位」が設けられております。優先順位が高い順（1 が一番強い）に反映されていきますので、カスタム　クライアント設定を複数作成、展開している場合には、優先順位に注意が必要となります。  
+※ 優先順位はクライアント設定間で設定箇所が重複した場合にどちらを優先するのかを決定するものとなります。重複していない設定については優先順位に関係なく、クライアントに反映されます。  
+複数のクライアント設定を展開していて、最終的に何が反映されるのかわからなくても大丈...
+        <p class="article-more-link">
+          <a href="../../mecm/20220408_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220408_01/" data-id="cuidYSMgL1PaFyL9P8vycMEZQ" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-04-08_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-04-08_01/" class="article-date">
+  <time datetime="2022-04-07T15:00:00.000Z" itemprop="datePublished">2022-04-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-04-08_01/">WSUS サーバーを新しいハードへ移設したい</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-04-08_01/" class="article-date-single">
+  <time datetime="2022-04-07T15:00:00.000Z" itemprop="datePublished">2022-04-08</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-04-08_01/" class="article-date-single">    
+    
+    <time datetime="2022-04-07T15:00:00.000Z" itemprop="dateUpdated">2022-04-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。
+今回は、旧サーバーから新サーバーへ WSUS を移行する方法をご紹介します。ハードウェアの老朽化や運用上の様々な理由から WSUS サーバー を移行する必要があるといったようなときに際にお役立ていただける情報です。  
+
+A. 一時的にレプリカ構成にする
+B. 更新プログラム情報をファイル ベースで移行する
+C. データベースバックアップをリストアし移行する
+
+A. 一時的にレプリカ構成にする旧 WSUS サーバーを親とし、移設先の新しい WSUS サーバーを子として新規構築しますこの時、新しい WSUS サーバーをレプリカとして設定し、旧 WSUS サーバーと同期を行う方法です。＜手順＞    
+
+WSUS コンソールを開き、 [オプション] - [更新元およびプロキシ サーバー] にて以下の設定を行います。・親となる旧 WSUS...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-04-08_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-04-08_01/" data-id="cuidVJZOkk6y7WgnixpR_pOWR" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220401_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220401_01/" class="article-date">
+  <time datetime="2022-03-31T15:00:00.000Z" itemprop="datePublished">2022-04-01</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220401_01/">クラウド管理ゲートウェイ (CMG) の設計ポイントについて (2)</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220401_01/" class="article-date-single">
+  <time datetime="2022-03-31T15:00:00.000Z" itemprop="datePublished">2022-04-01</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220401_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-31T15:00:00.000Z" itemprop="dateUpdated">2022-04-01</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。本日は、Microsoft Endpoint Configuration Manager (MECM) にて提供されるクラウド管理ゲートウェイ (CMG) の設計ポイントについてご案内します。  
+本記事は以下の二部構成としております。
+
+CMG の概要とユースケース、及びリバース プロキシとして CMG を利用する際の設計ポイントについてご案内いたします。
+(本記事) 配布ポイントとしての CMG についてとインターネット アクセス要件、セキュリティ、サイジング設計、コスト見積についてご案内致します。
+
+なお、下記は MECM CB 2111 および仮想マシン スケール セット (VMSS) の CMG のご利用を前提としておりますのでご留意くださいませ。
+CMG のクラウド上の配布ポイント機能CMG...
+        <p class="article-more-link">
+          <a href="../../mecm/20220401_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220401_01/" data-id="cuidAOqoRwTt0wFSgsUdpsRk_" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-03-29_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-03-29_01/" class="article-date">
+  <time datetime="2022-03-28T15:00:00.000Z" itemprop="datePublished">2022-03-29</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-03-29_01/">WSUS アンインストール手順について (Windows Server 2022 対応版)</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-03-29_01/" class="article-date-single">
+  <time datetime="2022-03-28T15:00:00.000Z" itemprop="datePublished">2022-03-29</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-03-29_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-28T15:00:00.000Z" itemprop="dateUpdated">2022-03-29</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        皆さま、こんにちは。WSUS サポート チームです。今回は Windows Server 2022 に対応した WSUS を完全にアンインストールする手順をご紹介します。Windows Server 2022 にて WSUS の構築や、検証を行っていらっしゃる皆さまは、是非ご覧ください。
+
+Windows Server 2022 環境の WSUS をアンインストールする手順a. 役割と機能のアンインストールサーバー マネージャーを使用して、WSUS サーバー、IIS、Windows Internal Database の役割と機能をアンインストールします。なお、WSUS サーバーのデータベースに、SQL Server をご利用の場合は、本手順を実施後、別途 WSUS データベース (SUSDB) を手動で削除してください。
+
+[スタート] にて、[サーバー マネージャー] を起動します。
+...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-03-29_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-03-29_01/" data-id="cuidiCYzXQtyzxzSKoNnOnSrD" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220328_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220328_01/" class="article-date">
+  <time datetime="2022-03-27T15:00:00.000Z" itemprop="datePublished">2022-03-28</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220328_01/">クラウド管理ゲートウェイ (CMG) の設計ポイントについて (1)</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220328_01/" class="article-date-single">
+  <time datetime="2022-03-27T15:00:00.000Z" itemprop="datePublished">2022-03-28</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220328_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-27T15:00:00.000Z" itemprop="dateUpdated">2022-03-28</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。本日は、Microsoft Endpoint Configuration Manager (MECM) にて提供されるクラウド管理ゲートウェイ (CMG) の設計ポイントについてご案内します。  
+本記事は以下の二部構成としております。  
+
+(本記事) CMG の概要とユースケース、及びリバース プロキシとして CMG を利用する際の設計ポイントについてご案内いたします。
+配布ポイントとしての CMG についてとインターネット アクセス要件、セキュリティ、サイジング設計、コスト見積についてご案内致します。
+
+なお、下記は MECM CB 2111 および仮想マシン スケール セット (VMSS) の CMG のご利用を前提としておりますのでご留意くださいませ。
+CMG とは以下の機能を提供する Azu...
+        <p class="article-more-link">
+          <a href="../../mecm/20220328_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220328_01/" data-id="cuidVVhJclGJxRV7A6ea2rYMP" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-03-25_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-03-25_01/" class="article-date">
+  <time datetime="2022-03-24T15:00:00.000Z" itemprop="datePublished">2022-03-25</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-03-25_01/">クライアントの更新プログラムのダウンロードが 0 %で進まない場合のチェックポイント ( WSUS )</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-03-25_01/" class="article-date-single">
+  <time datetime="2022-03-24T15:00:00.000Z" itemprop="datePublished">2022-03-25</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-03-25_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-24T15:00:00.000Z" itemprop="dateUpdated">2022-03-25</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。 WSUS サポート チームです。
+よくあるお問い合わせの中で、 WSUS から配信した更新プログラムのダウンロードがクライアント端末上で 0 % から進まず、更新プログラムの適用処理が完了できないといった事象があります。
+クライアント側で WSUS から取得する更新プログラムのダウンロードに失敗する要因は様々ございますが、今回は、そんなときにまずは一度ご確認いただきたいポイントについてお伝えしようと思います。クライアントのダウンロードが進まない、失敗する といったご状況の際はぜひご一読ください。
+
+WSUS サーバー上のコンテンツ ファイルの有無を確認
+Windows Firewall サービス の無効化についての確認
+
+上記項目の説明及び確認手順は以下の通りです。
+＜ 確認手順 : WSUS サーバー上のコンテンツ ファイルの有無を確認 ＞＜説明＞WSUS サーバ...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-03-25_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-03-25_01/" data-id="cuid-cfg79KxnNAQMEExoABmU" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220321_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220321_01/" class="article-date">
+  <time datetime="2022-03-20T15:00:00.000Z" itemprop="datePublished">2022-03-21</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220321_01/">Configuration Manager における共同管理機能について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220321_01/" class="article-date-single">
+  <time datetime="2022-03-20T15:00:00.000Z" itemprop="datePublished">2022-03-21</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220321_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-20T15:00:00.000Z" itemprop="dateUpdated">2022-03-21</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。本日は、Configuration Manager (CM) にて提供される共同管理機能についてご案内します。なお、下記は MECM CB 2111 を前提に記載しておりますのでご留意くださいませ。また、MECM CB 2107 より共同管理機能は「クラウドの接続 (Cloud Attach)」と名前を変更しておりますが、本記事では従来通り「共同管理」の名前を継続利用しておりますのでご承知置きくださいませ。
+共同管理機能は、同様の機能を持つ CM と Intune について、重複する機能は、どちらかの機能を使い、重複しない機能についてはそれぞれの機能を利用を可能にする機能のことです。本機能は、CM と Intune のみで利用でき、他社 EMM 製品等とは組み合わせられない機能です。また、クライアントが...
+        <p class="article-more-link">
+          <a href="../../mecm/20220321_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220321_01/" data-id="cuidzyWvKAQu3Ui6n0lzSd5Ea" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/" rel="tag">共同管理</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-wsus/2022-03-11_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../wsus/2022-03-11_01/" class="article-date">
+  <time datetime="2022-03-10T15:00:00.000Z" itemprop="datePublished">2022-03-11</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a>►<a class="article-category-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../wsus/2022-03-11_01/">Windows Server 2022 に更新プログラムを配布するためのポイント</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../wsus/2022-03-11_01/" class="article-date-single">
+  <time datetime="2022-03-10T15:00:00.000Z" itemprop="datePublished">2022-03-11</time>
+</a>
+        / Last update:
+        <a href="../../wsus/2022-03-11_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-10T15:00:00.000Z" itemprop="dateUpdated">2022-03-11</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。WSUS サポート チームです。
+近頃のお問い合わせで、「 WSUS から Windows Server 2022 へ更新プログラムを配信することはできますか 」との声をよくいただくようになりました。そこで、今回は 2021年9月1日（米国時間）リリースされた Windows Server 2022 に WSUS または Configuration Manager を利用して更新プログラムを配布する為のポイントをご紹介します。  
+Windows Server 2022 向けの更新プログラムを WSUSへ 同期するためには、同期対象に以下の “製品” を追加する必要があります。
+製品「Microsoft Server operating system-21H2」
+～～～ WSUS をご利用の場合～～～  
+ー同期対象追加手順ー１．WSUSコンソールを開きます。２．[オ...
+        <p class="article-more-link">
+          <a href="../../wsus/2022-03-11_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/wsus/2022-03-11_01/" data-id="cuidFjVK150IRvq-4PHO_YO8x" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220307_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220307_01/" class="article-date">
+  <time datetime="2022-03-06T15:00:00.000Z" itemprop="datePublished">2022-03-07</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220307_01/">Configuration Manager の便利な機能</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220307_01/" class="article-date-single">
+  <time datetime="2022-03-06T15:00:00.000Z" itemprop="datePublished">2022-03-07</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220307_01/" class="article-date-single">    
+    
+    <time datetime="2022-03-06T15:00:00.000Z" itemprop="dateUpdated">2022-03-07</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。
+本日は Configuration Manager の便利な機能について、以下 2 点についてご紹介させていただきます。
+a. クライアントのログを Configuration Manager コンソールから収集する機能b. CSV へのエクスポート機能
+a は何らかの状況でクライアントの操作が出来ない際に、MECM コンソール上からクライアントのログを確認したい、もしくは採取したい時に有効な機能です。b は Configuration Manager 2111 から追加された機能で、デバイスやユーザーの一覧を CSV にエクスポートすることが可能です。それぞれの手順について以下に記載させていただきますので、ぜひご活用ください。
+
+Configuration Manager コンソールを開き、[資産と...
+        <p class="article-more-link">
+          <a href="../../mecm/20220307_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220307_01/" data-id="cuido2RPiEpybBfI5PPZsvAbn" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220208_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220208_01/" class="article-date">
+  <time datetime="2022-02-07T15:00:00.000Z" itemprop="datePublished">2022-02-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/">リアルタイム管理 (CMPivot/PowerShell)</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220208_01/">CMPivot 機能について</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220208_01/" class="article-date-single">
+  <time datetime="2022-02-07T15:00:00.000Z" itemprop="datePublished">2022-02-08</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220208_01/" class="article-date-single">    
+    
+    <time datetime="2022-02-07T15:00:00.000Z" itemprop="dateUpdated">2022-02-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。
+本日は CMPivot についてご紹介させていただきます。
+CMPivot とは・・・Configuration Manager コンソールからクエリを実行し、リアルタイムでクライアントの情報を取得できる、とても優れた機能です！
+参考公開情報Title : CMPivot の概要URL   : https://docs.microsoft.com/ja-jp/mem/configmgr/core/servers/manage/cmpivot-overview
+今回は例として、特定のイベントログを抽出する方法について記載させていただきますので、ぜひお試しください。  
+
+デバイス一覧より対象デバイス（またはデバイスコレクション）を右クリックして [CMPivot の開始]  をクリックします。
+
+以下の...
+        <p class="article-more-link">
+          <a href="../../mecm/20220208_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220208_01/" data-id="cuidmmrKkrVxROuY2WTGU02g3" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220125_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220125_01/" class="article-date">
+  <time datetime="2022-01-24T15:00:00.000Z" itemprop="datePublished">2022-01-25</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220125_01/">パッケージの展開が失敗した時に確認したいポイント ~ sysnative 編 ~</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220125_01/" class="article-date-single">
+  <time datetime="2022-01-24T15:00:00.000Z" itemprop="datePublished">2022-01-25</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220125_01/" class="article-date-single">    
+    
+    <time datetime="2022-01-24T15:00:00.000Z" itemprop="dateUpdated">2022-01-25</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。
+今回は Configuration Manager からのパッケージ展開が失敗した際ご確認いただきたい sysnative について解説させていただきます。
+
+パッケージ展開対象のアプリケーションが 64 bit の場合には sysnative の指定が必要になることがあります現在展開対象としているアプリケーション、クライアント端末は 64 bit ではありませんか ?その場合、パッケージの展開が失敗してしまう可能性があります。
+ファイル リダイレクトについてファイルリ ダイレクトという機能をご存知でしょうか ? これは 64 bit 端末上で 32 bit のアプリケーションを実行するために使用されております。通常 64 bit のアプリケーションの dll は %windir%\System32\...
+        <p class="article-more-link">
+          <a href="../../mecm/20220125_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220125_01/" data-id="cuid1vDl_hWUx8jr-YGEy1Y3x" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+    <article id="post-mecm/20220122_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="../../mecm/20220122_01/" class="article-date">
+  <time datetime="2022-01-21T15:00:00.000Z" itemprop="datePublished">2022-01-22</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="../../mecm/20220122_01/">Configuration Managerにおける拡張 HTTP の確認方法</a>
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="../../mecm/20220122_01/" class="article-date-single">
+  <time datetime="2022-01-21T15:00:00.000Z" itemprop="datePublished">2022-01-22</time>
+</a>
+        / Last update:
+        <a href="../../mecm/20220122_01/" class="article-date-single">    
+    
+    <time datetime="2022-01-21T15:00:00.000Z" itemprop="dateUpdated">2022-01-22</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        みなさま、こんにちは。Configuration Manager サポート チームです。本日は、Configuration Manager (CM) にて拡張 HTTP 接続が設定されているかどうかをサーバー側で確認する手順をご案内します。特に、HTTPS 接続方式から、拡張 HTTP 接続方式に変更された場合、IIS にバインドされている証明書が誤っている場合がございますので、心当たりのある方はご確認されるようお勧め致します。
+拡張 HTTP について詳しくは下記URLをご参照ください。  
+拡張 HTTP - Configuration Manager | Microsoft Docshttps://docs.microsoft.com/ja-jp/mem/configmgr/core/plan-design/hierarchy/enhanced-http
+確認箇所は以下の 4 点とな...
+        <p class="article-more-link">
+          <a href="../../mecm/20220122_01/#more">Read More</a>
+        </p>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20220122_01/" data-id="cuidw2xXBQ3VtNHB6ybZeP5lm" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+  
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">カテゴリ</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/">Configuration Manager</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/">OS 展開</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/">デバイス コンプライアンス</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/">リアルタイム管理 (CMPivot/PowerShell)</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">タグ</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/OS-%E5%B1%95%E9%96%8B/" rel="tag">OS 展開</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88/" rel="tag">チェックポイント</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%99%E3%83%BC%E3%82%B7%E3%83%83%E3%82%AF-%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8/" rel="tag">ベーシック ナレッジ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">リリースのお知らせ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/" rel="tag">共同管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0/" rel="tag">更新プログラム</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A7%8B%E7%AF%89%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" rel="tag">構築マニュアル</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E8%87%AA%E7%BF%92%E6%9B%B8%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA/" rel="tag">自習書シリーズ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%81%8B%E5%96%B6%E3%81%8B%E3%82%89%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">運営からのお知らせ</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">アーカイブ</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="../2026/">2026</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2025/">2025</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2024/">2024</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2023/">2023</a><span class="archive-list-count">30</span></li><li class="archive-list-item"><a class="archive-list-link" href="">2022</a><span class="archive-list-count">41</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2021/">2021</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2020/">2020</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2019/">2019</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2018/">2018</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2017/">2017</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2016/">2016</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2015/">2015</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2014/">2014</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2013/">2013</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2012/">2012</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="../2011/">2011</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 Japan Microsoft Configuration Manager Support Team<br>      
+    </div>
+  </div>
+</footer>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="../../index.html" class="mobile-nav-link">Home</a>
+  
+    <a href="https://jpmem.github.io/blog/mecm/20260302_01/" class="mobile-nav-link">当ブログのアンケート</a>
+  
+    <a href="https://cssjpn.github.io/" class="mobile-nav-link">サポート情報</a>
+  
+    <a href="https://aka.ms/jpintuneblog" class="mobile-nav-link">JP Intune Support Team Blog</a>
+  
+    <a href="https://aka.ms/configmgrblog" class="mobile-nav-link">US Configuration Manager Blog</a>
+  
+</nav>
+    
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+
+
+<script src="../../js/script.js"></script>
+
+<script type="module">
+  const mermaidSyntax = /^(?:architecture-beta|block-beta|C4Context|C4Container|C4Component|C4Deployment|classDiagram|erDiagram|flowchart|gantt|gitGraph|journey|kanban|mindmap|packet-beta|pie|quadrantChart|requirementDiagram|sankey-beta|sequenceDiagram|stateDiagram(?:-v2)?|timeline|xychart-beta)\b/;
+  const mermaidBlocks = Array.from(document.querySelectorAll('figure.highlight'), (block) => {
+    const lines = block.querySelectorAll('.code .line');
+    const source = Array.from(lines, (line) => line.textContent).join('\n').trim();
+
+    return { block, source };
+  }).filter(({ source }) => mermaidSyntax.test(source));
+
+  if (mermaidBlocks.length > 0) {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    const diagrams = [];
+
+    mermaidBlocks.forEach(({ block, source }) => {
+      const diagram = document.createElement('div');
+
+      diagram.className = 'mermaid';
+      diagram.textContent = source;
+      block.replaceWith(diagram);
+      diagrams.push(diagram);
+    });
+
+    mermaid.initialize({ startOnLoad: false });
+    await mermaid.run({ nodes: diagrams });
+  }
+</script>
+
+
+
+  </div>
+</body>
+</html>
