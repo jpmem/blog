@@ -10,7 +10,28 @@
   <rights>All rights reserved 2026, Japan Microsoft Configuration Manager Support Team</rights>
   <subtitle>日本マイクロソフト Microsoft Configuration Manager / WSUS サポート チームのブログです。</subtitle>
   <title>Japan Microsoft Configuration Manager Support Team Blog</title>
-  <updated>2026-12-07T17:21:48.967Z</updated>
+  <updated>2026-12-08T08:15:19.698Z</updated>
+  <entry>
+    <author>
+      <name>Japan Microsoft Configuration Manager Support Team</name>
+    </author>
+    <category term="Configuration Manager" scheme="https://jpmem.github.io/blog/categories/Configuration-Manager/"/>
+    <category term="クライアント管理" scheme="https://jpmem.github.io/blog/categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/"/>
+    <category term="動作説明" scheme="https://jpmem.github.io/blog/categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/"/>
+    <category term="MECM" scheme="https://jpmem.github.io/blog/tags/MECM/"/>
+    <content>
+      <![CDATA[<p>皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p><p>本記事では、Configuration Manager クライアントで状態メッセージ (State Message) が生成され、管理ポイント (MP) を経由してサイト データベースへ適用されるまでの動作と、ログによる追跡方法を説明します。</p><p>状態メッセージは、ソフトウェア更新プログラムの検出状態やアプリケーションの展開状態などを報告するための仕組みです。イベントを通知するステータス メッセージ (Status Message) とは、用途と処理経路が異なります。両者の違いについては、<a href="https://jpmem.github.io/blog/mecm/20260330_01/">Configuration Manager における運用監視メッセージ</a> もご参照ください。</p><p>今回は、ソフトウェア更新プログラムのスキャン結果から生成された状態メッセージを一例として、クライアントでの記録、送信、MP での受信、サイト側での処理を追跡します。更新プログラムのインストール、スキャン自体の詳細、コンソール表示用の集計、およびサイト間のレプリケーションは対象外です。</p><h2 id="全体の流れ"><a href="#全体の流れ" class="headerlink" title="全体の流れ"></a>全体の流れ</h2><ol><li>クライアントのコンポーネントが状態メッセージを生成します。</li><li>State Message コンポーネントが状態メッセージを WMI に記録します。</li><li>クライアントが未送信の状態メッセージを取り出し、MP へ送信します。</li><li>MP が受信した状態メッセージを SMX ファイルに書き込みます。</li><li>リモート MP が SMX ファイルをサイト サーバーへ転送します。</li><li>サイト サーバーの State System が状態メッセージを処理し、サイト データベースへ適用します。</li></ol><p>状態メッセージは、既定では 15 分間隔の報告サイクルで MP へ送信されます。状態の生成と送信は別の工程なので、クライアントに状態が記録された直後にサイトへ反映されるとは限りません。報告間隔はクライアント設定で変更できます。</p><h2 id="動作説明の前提"><a href="#動作説明の前提" class="headerlink" title="動作説明の前提"></a>動作説明の前提</h2><p>本記事は、クライアントが MP へ直接通信し、その MP がサイト サーバーとは別のサーバーに配置されている構成を対象とします。MP とサイト サーバーが同居する構成では、MP がサイト側の Inbox へ直接書き込むため、ステップ 5 の MP File Dispatch Manager による転送はありません。</p><p>参考: <a href="https://learn.microsoft.com/ja-jp/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment#step-3-the-message-is-received-on-the-management-point-and-then-mp_relay-processes-the-message-and-creates-an-smx-file">ソフトウェア更新プログラムのコンプライアンス評価を追跡する</a></p><blockquote><p>管理ポイントでメッセージが正常に受信されると、 MP_Relay コンポーネントはこのメッセージを処理し、メッセージを SMX ファイルに変換し、管理ポイントがサイト サーバーに併置されているかどうかに応じて、SMX ファイルを適切な場所に移動します。<br>リモート管理ポイント: \SMS\mp\outboxes\StateMsg.box<br>サイト サーバーに併置された管理ポイント: \inboxes\auth\StateSys.box\incoming<br><br>…<br><br>管理ポイントがサイト サーバーに併置されると、これらのファイルは適切な受信トレイ フォルダーに直接移動されるため、MPFDM は関与しません。</p></blockquote><p>以下は、実際の Configuration Manager 環境で、ソフトウェア更新プログラムの検出状態を報告した際の例です。更新が必要であることを示す状態と、その状態をサイトへ正常に報告できたことは、分けて確認します。更新が未インストールであっても、状態メッセージの送信・処理が失敗したという意味ではありません。</p><p>本記事で確認するのは、対象更新の状態が生成され、サイト側で処理されるまでです。この状態の報告成功は、スキャン全体にエラーがなかったことを示すものではありません。</p><h2 id="各ステップとログの追跡方法"><a href="#各ステップとログの追跡方法" class="headerlink" title="各ステップとログの追跡方法"></a>各ステップとログの追跡方法</h2><h3 id="関連ログ"><a href="#関連ログ" class="headerlink" title="関連ログ"></a>関連ログ</h3><table><thead><tr><th>ログ名</th><th>保存場所</th><th>主な用途</th></tr></thead><tbody><tr><td>UpdatesStore.log</td><td>クライアントの %windir%\CCM\Logs</td><td>更新プログラムの検出状態の記録と状態メッセージの生成</td></tr><tr><td>StateMessage.log</td><td>同上</td><td>状態メッセージの WMI への記録と送信処理への引き渡し</td></tr><tr><td>CcmMessaging.log</td><td>同上</td><td>MP への送信と配信結果</td></tr><tr><td>MP_Relay.log</td><td>リモート MP の SMS_CCM\Logs フォルダー</td><td>状態メッセージの受信と SMX ファイルへの書き込み</td></tr><tr><td>MPFDM.log</td><td>同上</td><td>MP の Outbox からサイト サーバーの Inbox への転送</td></tr><tr><td>StateSys.log</td><td>サイト サーバーの Configuration Manager インストール先の Logs フォルダー</td><td>状態メッセージの処理結果</td></tr></tbody></table><p>保存場所はインストール先や役割の配置によって異なります。StateSys.log で処理ファイル名を追跡する場合は、State System の詳細ログが必要です。設定方法は <a href="https://jpmem.github.io/memlog/configmgr/logverbose/verbose_statesys.html">詳細ログの有効化</a> をご参照ください。</p><h3 id="今回の例で追跡する状態と識別子"><a href="#今回の例で追跡する状態と識別子" class="headerlink" title="今回の例で追跡する状態と識別子"></a>今回の例で追跡する状態と識別子</h3><table><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>更新プログラムの ID &#x2F; TopicID</td><td>1416cf29-62a9-4a76-a790-a7b0cf775586</td></tr><tr><td>TopicType</td><td>500 (更新プログラムの検出状態)</td></tr><tr><td>StateID</td><td>2 (更新プログラムが必要)</td></tr><tr><td>クライアント GUID (匿名化後)</td><td>11111111-2222-3333-4444-555555555555</td></tr><tr><td>受信 XML 内の SerialNumber</td><td>77</td></tr><tr><td>CcmMessaging の送信メッセージ ID</td><td>{700C7B2D-593E-49C3-B8D8-F1C5FA549295}</td></tr><tr><td>MP が生成した SMX ファイル名</td><td>WJEDHNIG.SMX</td></tr><tr><td>StateSys.log に記録された処理ファイル名</td><td>N_WJEDHNIG.SMX</td></tr></tbody></table><p>TopicType は状態の種類、TopicID は報告対象、StateID はその状態を表します。StateID の意味は TopicType ごとに異なるため、数値だけで判断せず組み合わせて確認します。対応は <a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/state-messages">Configuration Manager の状態メッセージ</a> で確認できます。</p><p>SerialNumber、CcmMessaging の送信メッセージ ID、および SMX ファイル名は、それぞれ別の識別子です。1 回の送信には複数の状態メッセージが含まれるため、送信メッセージ ID と個々の状態メッセージが 1 対 1 に対応するわけではありません。</p><p>ログはメッセージ本文のみを掲載し、環境情報を匿名化しています。省略箇所は「行を省略」と示しています。</p><h3 id="ステップ-1-クライアントのコンポーネントが状態メッセージを生成する"><a href="#ステップ-1-クライアントのコンポーネントが状態メッセージを生成する" class="headerlink" title="ステップ 1 : クライアントのコンポーネントが状態メッセージを生成する"></a>ステップ 1 : クライアントのコンポーネントが状態メッセージを生成する</h3><p>ソフトウェア更新プログラムのスキャン結果が得られると、Updates Store が更新プログラムの検出状態を記録し、状態メッセージを生成します。</p><p>UpdatesStore.log では、対象の更新 ID について、状態を新規に記録し、Missing の状態メッセージを生成したことが分かります。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Update status from update (1416cf29-62a9-4a76-a790-a7b0cf775586) hasn&#x27;t been reported before, creating new instance.</span><br><span class="line">Successfully raised state message for update (1416cf29-62a9-4a76-a790-a7b0cf775586) with state (Missing).</span><br></pre></td></tr></table></figure><p>Missing は、この更新プログラムが必要であり、未インストールであることを表します。この行は生成元の処理を示しており、MP への送信完了を示すものではありません。</p><p>UpdatesStore.log に生成の記録が見つからない場合は、WUAHandler.log と ScanAgent.log でスキャンの結果と完了を確認します。</p><h3 id="ステップ-2-State-Message-コンポーネントが-WMI-に記録する"><a href="#ステップ-2-State-Message-コンポーネントが-WMI-に記録する" class="headerlink" title="ステップ 2 : State Message コンポーネントが WMI に記録する"></a>ステップ 2 : State Message コンポーネントが WMI に記録する</h3><p>StateMessage.log では、同じ更新 ID が TopicID として記録されます。TopicType 500 と StateID 2 の組み合わせが、ステップ 1 の Missing に対応します。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Adding message with TopicType 500:SUM_UPDATE_DETECTION and TopicId 1416cf29-62a9-4a76-a790-a7b0cf775586 to WMI</span><br><span class="line">State message(State ID : 2:UPDATE_MISSING) with TopicType 500:SUM_UPDATE_DETECTION and TopicId 1416cf29-62a9-4a76-a790-a7b0cf775586 has been recorded for SYSTEM, priority 5</span><br></pre></td></tr></table></figure><p>状態メッセージは、クライアントの WMI 名前空間 root\ccm\StateMsg の CCM_StateMsg クラスに記録されます。今回の例では、送信前の同じインスタンスで次の値を確認できます。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">MessageSent      : False</span><br><span class="line">（行を省略）</span><br><span class="line">StateID          : 2</span><br><span class="line">TopicID          : 1416cf29-62a9-4a76-a790-a7b0cf775586</span><br><span class="line">TopicIDType      : 3</span><br><span class="line">TopicType        : 500</span><br></pre></td></tr></table></figure><p>MessageSent が False であることから、クライアント上では未送信として保持されていることが分かります。生成元の記録がある場合も、同じ TopicType と TopicID の記録を確認すると、生成から WMI への引き継ぎを追跡できます。</p><h3 id="ステップ-3-未送信の状態メッセージを-MP-へ送信する"><a href="#ステップ-3-未送信の状態メッセージを-MP-へ送信する" class="headerlink" title="ステップ 3 : 未送信の状態メッセージを MP へ送信する"></a>ステップ 3 : 未送信の状態メッセージを MP へ送信する</h3><p>State Message コンポーネントは、報告サイクルで未送信の状態メッセージを取り出し、XML 形式のレポートにまとめて送信処理へ渡します。実際に MP と通信するのは CCM Messaging コンポーネントです。</p><p>StateMessage.log では次の記録を確認します。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Successfully forwarded State Messages to the MP</span><br><span class="line">Received positive messaging acknowledgement message</span><br></pre></td></tr></table></figure><p>続けて CcmMessaging.log で、MP の mp_relayendpoint 宛ての配信結果を確認します。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">OutgoingMessage(Queue=&#x27;mp_mp_relayendpoint&#x27;, ID=&#123;700C7B2D-593E-49C3-B8D8-F1C5FA549295&#125;): Delivered successfully to host &#x27;MP01.example.invalid&#x27;.</span><br></pre></td></tr></table></figure><p>送信後の WMI 出力では、同じ TopicType、TopicID、StateID を持つインスタンスの MessageSent が True に変わっています。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">MessageSent      : True</span><br><span class="line">（行を省略）</span><br><span class="line">StateID          : 2</span><br><span class="line">TopicID          : 1416cf29-62a9-4a76-a790-a7b0cf775586</span><br><span class="line">TopicIDType      : 3</span><br><span class="line">TopicType        : 500</span><br></pre></td></tr></table></figure><p>MessageSent や MP への配送成功は、サイト データベースへの適用完了を示すものではありません。配信に成功していない場合は、CcmMessaging.log で同じ送信メッセージ ID の送信先と結果を追います。配信できている場合は、次の MP 側の受信を確認します。</p><h3 id="ステップ-4-MP-が-SMX-ファイルに書き込む"><a href="#ステップ-4-MP-が-SMX-ファイルに書き込む" class="headerlink" title="ステップ 4 : MP が SMX ファイルに書き込む"></a>ステップ 4 : MP が SMX ファイルに書き込む</h3><p>MP_Relay.log では、受信したレポートの本文と、SMX ファイルへの書き込みを確認します。今回の受信 XML には 55 件の状態メッセージが含まれ、そのうち 1 件に次の値が記録されています。</p><table><thead><tr><th>XML 内の項目</th><th>値</th></tr></thead><tbody><tr><td>ReportHeader の ClientID</td><td>GUID:11111111-2222-3333-4444-555555555555</td></tr><tr><td>StateMessage の SerialNumber</td><td>77</td></tr><tr><td>Topic の ID</td><td>1416cf29-62a9-4a76-a790-a7b0cf775586</td></tr><tr><td>Topic の Type</td><td>500</td></tr><tr><td>State の ID</td><td>2</td></tr></tbody></table><p>Topic の ID と Type、State の ID が、クライアント側の TopicID、TopicType、StateID と一致しています。これにより、対象更新の同じ状態が MP に届いたことを確認できます。</p><p>MP_Relay.log では、同じ受信処理に続いて SMX ファイルが書き込まれています。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Inv-Relay Task: Processing message body</span><br><span class="line">Relay: FileType= SMX</span><br><span class="line">Relay: Outbox dir: E:\SMS\mp\outboxes\StateMsg.box</span><br><span class="line">Priority in the message = 5</span><br><span class="line">State Priority Directory = E:\SMS\mp\outboxes\StateMsg.box</span><br><span class="line">State Message reported from client GUID:11111111-2222-3333-4444-555555555555 is written to E:\SMS\mp\outboxes\StateMsg.box\WJEDHNIG.SMX</span><br><span class="line">Relay: Received 0 attachments</span><br><span class="line">Relay: 0 of 0 attachments succesfully processed</span><br><span class="line">Inv-Relay: Task completed successfully</span><br></pre></td></tr></table></figure><p>書き込み行のクライアント GUID は、受信 XML の ClientID と一致しています。ここで生成された WJEDHNIG.SMX を、以降の工程で追跡します。</p><p>この構成では、ファイルはまだリモート MP の Outbox にあります。サイト側の処理につなげるため、次に同じファイル名の転送を確認します。書き込み成功が見つからない場合は、受信したクライアント GUID と、その直後の中継処理結果を確認します。</p><h3 id="ステップ-5-リモート-MP-がサイト-サーバーへ転送する"><a href="#ステップ-5-リモート-MP-がサイト-サーバーへ転送する" class="headerlink" title="ステップ 5 : リモート MP がサイト サーバーへ転送する"></a>ステップ 5 : リモート MP がサイト サーバーへ転送する</h3><p>MP File Dispatch Manager は、リモート MP の Outbox に書き込まれたファイルを、サイト サーバーの対応する Inbox へ転送します。</p><p>MPFDM.log では、ステップ 4 と同じ WJEDHNIG.SMX が、サイト サーバーの inboxes\auth\statesys.box\incoming へ転送されたことを確認できます。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">~Moving 1 *.SMX file(s) from E:\SMS\MP\OUTBOXES\statemsg.box\ to \\SITE01.example.invalid\SMS_P01\inboxes\auth\statesys.box\incoming\.</span><br><span class="line">~Moved file E:\SMS\MP\OUTBOXES\statemsg.box\WJEDHNIG.SMX to \\SITE01.example.invalid\SMS_P01\inboxes\auth\statesys.box\incoming\WJEDHNIG.SMX</span><br></pre></td></tr></table></figure><p>フォルダーの対応付けだけでなく、対象ファイルの Moved file を確認することがポイントです。MP での書き込み後にサイト側の処理が見つからない場合は、まずこの転送結果を確認します。</p><h3 id="ステップ-6-State-System-がサイト-データベースへ適用する"><a href="#ステップ-6-State-System-がサイト-データベースへ適用する" class="headerlink" title="ステップ 6 : State System がサイト データベースへ適用する"></a>ステップ 6 : State System がサイト データベースへ適用する</h3><p>サイト サーバーの State System (SMS_STATE_SYSTEM) は、受信した SMX ファイル内の状態メッセージを処理します。Microsoft Learn の <a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment#state-message-processing-flow">状態メッセージの処理経路</a> では、State System が XML 本文を spProcessStateReport へ渡し、状態メッセージの種類に応じてデータベースへ反映する仕組みが説明されています。</p><p>今回の StateSys.log では、次の処理結果を確認できます。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Found new state messages to process, starting processing thread</span><br><span class="line">Thread &quot;State Message Processing Thread #0&quot; id:9996 started</span><br><span class="line">total chunks loaded (1)</span><br><span class="line">CMessageProcessor - Processed 55 records with 0 invalid records from sender: GUID:11111111-2222-3333-4444-555555555555, file: N_WJEDHNIG.SMX.</span><br><span class="line">total chunks loaded (0)</span><br><span class="line">Thread &quot;State Message Processing Thread #0&quot; id:9996 terminated normally</span><br></pre></td></tr></table></figure><p>この例では、サイト側の処理結果には N_ が付いたファイル名が記録されています。転送した WJEDHNIG.SMX に対して、ファイル名の共通部分と送信元クライアント GUID が一致しています。受信 XML の件数と同じ 55 件が、不正レコード 0 件で処理されています。</p><p>これらの記録から、対象更新を含むレポートがサイト側で正常に処理されたことを確認できます。</p><p>処理結果が見つからない場合は、詳細ログの有効化状況、送信元 GUID、ファイル名、および同じ処理スレッドの記録を確認します。MP への配送成功や Inbox からファイルが消えたことだけでなく、サイト側の処理結果まで確認すると、どの工程まで進んだかを追跡できます。</p><h2 id="参考リンク"><a href="#参考リンク" class="headerlink" title="参考リンク"></a>参考リンク</h2><ul><li><a href="https://jpmem.github.io/blog/mecm/20260330_01/">Configuration Manager における運用監視メッセージ</a></li><li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/setup-migrate-backup-recovery/state-messaging-description">Description of state messaging in Configuration Manager</a></li><li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment">Track software update compliance assessment</a></li><li><a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/state-messages">State messages in Configuration Manager</a></li><li><a href="https://jpmem.github.io/memlog/configmgr/logverbose/verbose_statesys.html">Configuration Manager 状態メッセージ (StateSys) ログの詳細化方法について</a></li><li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/enable-verbose-logging">Enable verbose logging and configure SQL Server Profiler for troubleshooting</a></li><li><a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/log-files">Log file reference</a></li></ul>]]>
+    </content>
+    <id>https://jpmem.github.io/blog/mecm/20261208_01/</id>
+    <link href="https://jpmem.github.io/blog/mecm/20261208_01/"/>
+    <published>2026-12-07T15:00:00.000Z</published>
+    <summary>
+      <![CDATA[<p>皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p>
+<p>本記事では、Configuration Manager クライアントで状態メッセージ (State Message) が生成され、管理ポイント (MP]]>
+    </summary>
+    <title>クライアントの状態メッセージについての動作説明</title>
+    <updated>2026-12-08T08:15:19.698Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Japan Microsoft Configuration Manager Support Team</name>
@@ -30,7 +51,7 @@
 <p>本記事では、Configuration Manager のクライアントで発生したイベントがステータス メッセージ (Status Message) と]]>
     </summary>
     <title>クライアントのステータス メッセージ通知についての動作説明</title>
-    <updated>2026-12-07T17:21:48.967Z</updated>
+    <updated>2026-12-08T08:15:19.698Z</updated>
   </entry>
   <entry>
     <author>
@@ -49,7 +70,7 @@
 <h2 id="はじめに"><a h]]>
     </summary>
     <title>よりスムーズな問題解決のために - お問い合わせ前に役立つ公開情報</title>
-    <updated>2026-12-07T17:21:48.967Z</updated>
+    <updated>2026-12-08T08:15:19.698Z</updated>
   </entry>
   <entry>
     <author>
@@ -70,7 +91,7 @@
 <p>本記事では、Configuration Manager のハードウェア インベントリについて、クライアントで収集が起動されてから、管理ポイントを経由し]]>
     </summary>
     <title>ハードウェア インベントリについての動作説明</title>
-    <updated>2026-12-07T17:21:48.967Z</updated>
+    <updated>2026-12-08T08:15:19.698Z</updated>
   </entry>
   <entry>
     <author>
@@ -91,7 +112,7 @@
 <p>本記事では、Microsoft Configuration Manager でキャプチャ メディアを作成し、参照コンピューターから OS イメージ (]]>
     </summary>
     <title>キャプチャ メディアによる OS イメージのキャプチャについての動作説明</title>
-    <updated>2026-12-07T17:21:48.966Z</updated>
+    <updated>2026-12-08T08:15:19.696Z</updated>
   </entry>
   <entry>
     <author>
@@ -112,7 +133,7 @@
 <p>今回は、Configuration Manager のパッケージ展開について、パッケージとプログラムの作成から、配布ポイントへのコンテンツ配布、クライ]]>
     </summary>
     <title>パッケージ展開についての動作説明</title>
-    <updated>2026-12-07T17:21:48.951Z</updated>
+    <updated>2026-12-08T08:15:19.682Z</updated>
   </entry>
   <entry>
     <author>
@@ -133,7 +154,7 @@
 <p>本記事では、[Configuration Manager] クライアントの [ソフトウェア インベントリ] について、ポリシーの取得・評価からファイル]]>
     </summary>
     <title>ソフトウェア インベントリの動作説明</title>
-    <updated>2026-12-07T17:21:48.951Z</updated>
+    <updated>2026-12-08T08:15:19.682Z</updated>
   </entry>
   <entry>
     <author>
@@ -153,7 +174,7 @@
 <p>本記事では、Windows Server Update Services (WSUS) サーバーが Microsoft Update (MU) と同期]]>
     </summary>
     <title>WSUS サーバーと Microsoft Update の同期についての動作説明</title>
-    <updated>2026-12-07T17:21:49.083Z</updated>
+    <updated>2026-12-08T08:15:19.818Z</updated>
   </entry>
   <entry>
     <author>
@@ -172,7 +193,7 @@
 <p>Configuration Manager Current Branch バージョン 2609 が、早期更新リング (Early update rin]]>
     </summary>
     <title>Configuration Manager Current Branch 2609 がリリースされました。(Early update ring)</title>
-    <updated>2026-12-07T17:21:48.951Z</updated>
+    <updated>2026-12-08T08:15:19.682Z</updated>
   </entry>
   <entry>
     <author>
@@ -193,7 +214,7 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) のクライアントが [コンピューター ポリシー] を]]>
     </summary>
     <title>クライアントのコンピューター ポリシー処理についての動作説明</title>
-    <updated>2026-12-07T17:21:48.951Z</updated>
+    <updated>2026-12-08T08:15:19.682Z</updated>
   </entry>
   <entry>
     <author>
@@ -214,7 +235,7 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) で、オペレーティング システム [OS] が導入さ]]>
     </summary>
     <title>PXE ブート、起動メディア、およびスタンドアロン メディアによる OS 展開についての動作説明</title>
-    <updated>2026-12-07T17:21:48.951Z</updated>
+    <updated>2026-12-08T08:15:19.682Z</updated>
   </entry>
   <entry>
     <author>
@@ -235,7 +256,7 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) の自動展開規則 [ADR] を作成する方法、プロパ]]>
     </summary>
     <title>自動展開規則についての動作説明</title>
-    <updated>2026-12-07T17:21:48.950Z</updated>
+    <updated>2026-12-08T08:15:19.681Z</updated>
   </entry>
   <entry>
     <author>
@@ -256,7 +277,7 @@
 <p>本記事では、Microsoft Configuration Manager の [CCMSetup.exe] を実行した後、インストール元の検索、必要]]>
     </summary>
     <title>CCMSetup.exe によるクライアント インストールについての動作説明</title>
-    <updated>2026-12-07T17:21:48.949Z</updated>
+    <updated>2026-12-08T08:15:19.681Z</updated>
   </entry>
   <entry>
     <author>
@@ -277,7 +298,7 @@
 <p>本記事では、クラウド管理ゲートウェイ (Cloud Management Gateway &#x2F; CMG) を経由して Microsoft Co]]>
     </summary>
     <title>CMG 経由でのクライアント インストールについての動作説明</title>
-    <updated>2026-12-07T17:21:48.950Z</updated>
+    <updated>2026-12-08T08:15:19.681Z</updated>
   </entry>
   <entry>
     <author>
@@ -298,7 +319,7 @@
 <p>本記事では、Microsoft Configuration Manager のクライアントでソフトウェア更新プログラムのスキャンを実行した際、[WUA]]>
     </summary>
     <title>エラー コード 0x800703ee / 0x80004005: WUAHandler.log で更新ソースの追加に失敗する場合の対処方法</title>
-    <updated>2026-12-07T17:21:48.949Z</updated>
+    <updated>2026-12-08T08:15:19.680Z</updated>
   </entry>
   <entry>
     <author>
@@ -319,7 +340,7 @@
 <p>本記事では、Microsoft Configuration Manager のクライアントでソフトウェア更新プログラムのスキャンを実行した際、[WUA]]>
     </summary>
     <title>エラー コード 0x87d00692: WUAHandler.log で更新ソースがドメイン GPO に上書きされる場合の対処方法</title>
-    <updated>2026-12-07T17:21:48.949Z</updated>
+    <updated>2026-12-08T08:15:19.681Z</updated>
   </entry>
   <entry>
     <author>
@@ -340,7 +361,7 @@
 <p>本記事では、Microsoft Configuration Manager のクライアントをインストールした際、[ccmsetup.log] に [R]]>
     </summary>
     <title>return code 7: ccmsetup.log でクライアント インストール後に再起動が必要となる場合の対処方法</title>
-    <updated>2026-12-07T17:21:48.949Z</updated>
+    <updated>2026-12-08T08:15:19.681Z</updated>
   </entry>
   <entry>
     <author>
@@ -361,7 +382,7 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) の [ソフトウェア更新ポイント] における同期処理]]>
     </summary>
     <title>ソフトウェア更新ポイントの同期についての動作説明</title>
-    <updated>2026-12-07T17:21:48.948Z</updated>
+    <updated>2026-12-08T08:15:19.680Z</updated>
   </entry>
   <entry>
     <author>
@@ -382,7 +403,7 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) でソフトウェア更新プログラムを展開した後、クライア]]>
     </summary>
     <title>ソフトウェア更新プログラムの展開についての動作説明</title>
-    <updated>2026-12-07T17:21:48.948Z</updated>
+    <updated>2026-12-08T08:15:19.680Z</updated>
   </entry>
   <entry>
     <author>
@@ -403,27 +424,6 @@
 <p>本記事では、Microsoft Configuration Manager (ConfigMgr) でソフトウェア更新プログラムのコンテンツをダウンロ]]>
     </summary>
     <title>ソフトウェア更新プログラムのコンテンツのダウンロードについての動作説明</title>
-    <updated>2026-12-07T17:21:48.949Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Japan Microsoft Configuration Manager Support Team</name>
-    </author>
-    <category term="Windows Server Update Services" scheme="https://jpmem.github.io/blog/categories/Windows-Server-Update-Services/"/>
-    <category term="操作手順" scheme="https://jpmem.github.io/blog/categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/"/>
-    <category term="MECM" scheme="https://jpmem.github.io/blog/tags/MECM/"/>
-    <category term="WSUS" scheme="https://jpmem.github.io/blog/tags/WSUS/"/>
-    <content>
-      <![CDATA[<p>みなさま、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p><p>WSUS データベース (SUSDB) の定期的なメンテナンスは、WSUS の健全性とパフォーマンスを維持するために重要です。しかし、不要な更新プログラムの削除、データベースの圧縮、インデックスの再構築などを個別に実行するのは、手間がかかります。</p><p>Microsoft Learn の以下の記事では、これらの作業をまとめて実行できる PowerShell スクリプトを公開しています。</p><ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-automatic-maintenance#maintain-the-wsus-database-susdb-automatically">Manual and automatic WSUS database maintenance</a></li></ul><p>今回は、この <code>SUSDB-Maintenance</code> スクリプトの実行方法と、メニューの各選択肢で行われる処理をご紹介します。</p><h2 id="スクリプトの特長"><a href="#スクリプトの特長" class="headerlink" title="スクリプトの特長"></a>スクリプトの特長</h2><p>このスクリプトには、以下の特長があります。</p><ul><li>SUSDB の更新プログラム数の確認、クリーンアップ、圧縮、インデックスの再構築などを、1 つのメニューから実行できます。</li><li><code>[RA]</code> を選択すると、一連のメンテナンスを順番に実行できます。</li><li>Windows Internal Database (WID) と SQL Server の両方に対応しています。SQL Server が別のサーバーにある場合は、メニューから接続先を変更できます。</li><li>SQL Server PowerShell モジュールは不要で、.NET の <code>SqlClient</code> を使用して SUSDB に接続します。</li><li>実行結果や各処理の所要時間は、スクリプトを実行したフォルダーの <code>SUSDB-Maintenance.log</code> に記録されます。</li></ul><h2 id="実行前の注意事項"><a href="#実行前の注意事項" class="headerlink" title="実行前の注意事項"></a>実行前の注意事項</h2><p>スクリプトを実行する前に、以下をご確認ください。</p><ul><li>Configuration Manager のソフトウェア更新ポイント、またはスタンドアロン WSUS で設定している定期同期を無効にし、メンテナンス中に同期が実行されないようにします。</li><li>事前に SUSDB をバックアップします。バックアップ方法は、<a href="https://jpmem.github.io/memlog/wsus/backup/backup.html">WSUS データベースのバックアップ方法について</a> をご参照ください。</li><li>スクリプトは WSUS サーバー上の Windows PowerShell を管理者として起動して実行します。WSUS 管理コンソールも同じサーバーにインストールされている必要があります。</li><li>WID は WSUS サーバー上にあるローカルの WID が対象です。リモートの SQL Server を使用している場合は、実行後に <code>[S]</code> で接続先を指定します。</li><li>WSUS を階層構成にしている場合は、階層内の各 WSUS サーバーで実行します。クリーンアップや削除を行う場合は、下位の WSUS サーバーから開始します。</li><li>メンテナンスではデータベースやディスクへの負荷が高くなる場合があります。業務への影響が少ない時間帯に、十分な作業時間を確保して実行してください。</li></ul><div class="alert is-info"><p class="alert-title">Note</p><p>公開されているスクリプトはサンプルであり、現状有姿で提供されています。Microsoft の標準サポート プログラムまたはサービスによるサポート対象ではありません。注意事項と免責事項を公開ページで確認し、事前に検証したうえでご利用ください。</p></div><h2 id="スクリプトの入手と実行"><a href="#スクリプトの入手と実行" class="headerlink" title="スクリプトの入手と実行"></a>スクリプトの入手と実行</h2><ol><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-automatic-maintenance#maintain-the-wsus-database-susdb-automatically">Microsoft Learn の公開ページ</a>を開き、PowerShell のコード ブロックをコピーします。</li><li>コピーした内容を、WSUS サーバー上に <code>SUSDB-Maintenance.ps1</code> などの名前で保存します。</li><li>Windows PowerShell を管理者として起動し、スクリプトを保存したフォルダーへ移動して実行します。</li></ol><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> C:\Temp</span><br><span class="line">.\SUSDB<span class="literal">-Maintenance</span>.ps1</span><br></pre></td></tr></table></figure><p>スクリプトは、WSUS のレジストリ設定から WID または SQL Server の接続先を判定します。起動すると <code>SUSDB-Maintenance.log</code> が作成され、以下のメニューが表示されます。</p><p><img src="/blog/wsus/2026-08-05_01/2026-08-05_01_1.png" alt="SUSDB-Maintenance スクリプトのメニュー画面"></p><h2 id="各選択肢で行われる処理"><a href="#各選択肢で行われる処理" class="headerlink" title="各選択肢で行われる処理"></a>各選択肢で行われる処理</h2><table><thead><tr><th>選択肢</th><th>メニュー表示</th><th>行われる処理</th></tr></thead><tbody><tr><td><code>[S]</code></td><td>Change SQL Server</td><td>SUSDB への接続先を変更します。リモートの SQL Server を使用している場合などに、SQL Server 名またはインスタンス名を入力します。</td></tr><tr><td><code>[M]</code></td><td>Toggle MaxXMLPerRequest</td><td>SUSDB の <code>MaxXMLPerRequest</code> を <code>0</code> と既定値の <code>5242880</code> の間で切り替えます。既定以外の値が設定されている場合は、変更する値を選択できます。変更を反映するには、スクリプト終了後に IIS の再起動が必要です。</td></tr><tr><td><code>[D]</code></td><td>Delete Test Detectoids</td><td>2026 年 7 月の WSUS 同期問題に関連するテスト用の検出データを検索し、参照されていないデータを削除します。参照中のデータはスキップされます。削除が行われた場合は、スクリプト終了後に IIS の再起動が必要です。</td></tr><tr><td><code>[A]</code></td><td>Update Count</td><td>更新プログラムの総数、有効な更新プログラム、置き換え済み、拒否済み、クリーンアップが必要な不要な更新プログラムなどの件数を取得し、ログへ記録します。メンテナンス前後の比較に使用できます。</td></tr><tr><td><code>[1]</code></td><td>Update spDeleteUpdate procedure</td><td>不要な更新プログラムを削除するストアド プロシージャ <code>spDeleteUpdate</code> を、削除処理のパフォーマンスを改善した実装に更新します。(<a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/spdeleteupdate-slow-performance">The spDeleteUpdate stored procedure runs slowly</a> に記載の SQL を実行します。)</td></tr><tr><td><code>[2]</code></td><td>Shrink Files</td><td><code>DBCC SHRINKFILE</code> を実行して SUSDB のデータ ファイルを圧縮し、未使用領域を解放します。処理前後のファイル サイズもログへ記録します。</td></tr><tr><td><code>[3]</code></td><td>Shrink Database</td><td><code>DBCC SHRINKDATABASE</code> を実行して SUSDB を圧縮し、データベース ファイル内の未使用領域を解放します。</td></tr><tr><td><code>[4]</code></td><td>Reindex and Update Statistics</td><td>SUSDB の全テーブルのインデックスを再構築した後、列の統計情報を <code>FULLSCAN</code> で更新します。</td></tr><tr><td><code>[5]</code></td><td>Cleanup Sync History</td><td>SUSDB の <code>tbEventInstance</code> から、同期履歴に使用されるイベント レコードを削除します。</td></tr><tr><td><code>[6]</code></td><td>Cleanup Superseded Updates Older than x Days</td><td>入力した日数より古い、置き換え済みで未拒否の更新プログラムを「拒否済み」に設定します。入力できる値は 1 ～ 99 日です。Configuration Manager を使用している場合は、ソフトウェア更新ポイントの置き換え規則と同じ日数を指定します。</td></tr><tr><td><code>[7]</code></td><td>Cleanup Obsolete Updates</td><td><code>spGetObsoleteUpdatesToCleanup</code> で不要な更新プログラムを取得し、<code>spDeleteUpdate</code> を使用して 1 件ずつ SUSDB から削除します。</td></tr><tr><td><code>[8]</code></td><td>WSUS Cleanup Wizard</td><td>WSUS 管理 API を使用してクリーンアップ ウィザードを実行します。置き換え済みおよび期限切れの更新プログラムの拒否、不要な更新プログラムとリビジョン、古いコンピューター、不要なコンテンツ ファイルの削除を行います。</td></tr><tr><td><code>[9]</code></td><td>Cleanup Declined</td><td>WSUS 管理 API を使用して、拒否済みの更新プログラムを削除します。ほかの更新プログラムから参照されていて削除できないものはスキップし、ログへ記録します。</td></tr><tr><td><code>[10]</code></td><td>Shrink Files</td><td><code>[2]</code> と同じ処理です。更新プログラムの削除後に、SUSDB のデータ ファイルを再度圧縮します。</td></tr><tr><td><code>[11]</code></td><td>Shrink Database</td><td><code>[3]</code> と同じ処理です。更新プログラムの削除後に、SUSDB を再度圧縮します。</td></tr><tr><td><code>[12]</code></td><td>Reindex and Update Statistics</td><td><code>[4]</code> と同じ処理です。クリーンアップと圧縮によって断片化したインデックスを再構築し、統計情報を更新します。</td></tr><tr><td><code>[RA]</code></td><td>Run all above steps sequentially</td><td>保持日数を入力した後、更新プログラム数の確認、テスト用検出データの削除、<code>[1]</code> ～ <code>[12]</code>、更新プログラム数の再確認を順番に実行します。<code>[S]</code> と <code>[M]</code> は実行されません。</td></tr><tr><td><code>[Q]</code></td><td>Quit</td><td>スクリプトを終了します。</td></tr></tbody></table><h2 id="RA-で一括実行する場合"><a href="#RA-で一括実行する場合" class="headerlink" title="[RA] で一括実行する場合"></a><code>[RA]</code> で一括実行する場合</h2><p><code>[RA]</code> を選択すると、最初に置き換え済み更新プログラムを保持する日数の入力を求められます。1 ～ 99 日の範囲で入力すると、以下の順番で処理が実行されます。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[A] → [D] → [1] → [2] → [3] → [4] → [5] → [6] → [7] → [8] → [9] → [10] → [11] → [12] → [A]</span><br></pre></td></tr></table></figure><p><code>[S]</code> と <code>[M]</code> は一括実行に含まれません。リモートの SQL Server へ接続する場合は、先に <code>[S]</code> で接続先を変更してください。また、<code>[M]</code> で設定を変更した場合や <code>[D]</code> でデータが削除された場合は、すべての処理が完了してから、計画したメンテナンス時間内に IIS を再起動してください。</p><h2 id="実行時間と結果の確認"><a href="#実行時間と結果の確認" class="headerlink" title="実行時間と結果の確認"></a>実行時間と結果の確認</h2><p>実行時間は、サーバーの CPU、メモリ、ディスク性能、前回のメンテナンスからの経過期間、同期対象の製品と分類、クリーンアップ対象の件数によって大きく異なります。定期的にメンテナンスしている小規模な環境では <code>[RA]</code> が 1 分未満で完了することもありますが、メンテナンスを長期間実施していない環境では、数日かかる場合があります。</p><p>処理の完了後は、<code>SUSDB-Maintenance.log</code> でエラー、各処理の所要時間、削除件数、圧縮前後のファイル サイズを確認します。<code>[A]</code> の結果も比較し、拒否済みまたは不要な更新プログラムの件数が減少していることをご確認ください。</p><p>拒否済みの更新プログラムが多い場合は、公開情報の手順に従い、<code>[9]</code> ～ <code>[12]</code> を複数回実行してから <code>[A]</code> で件数を確認します。一度に完了させようとせず、ログと件数を確認しながら段階的に進めてください。</p><h2 id="関連情報"><a href="#関連情報" class="headerlink" title="関連情報"></a>関連情報</h2><ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide">The complete guide to WSUS and Configuration Manager SUP maintenance</a></li><li><a href="https://jpmem.github.io/blog/wsus/2022-05-09_01/">WSUS メンテナンスガイド新版</a></li><li><a href="https://jpmem.github.io/blog/wsus/2014-03-05_01/">WSUS DB インデックスの再構成の手順について</a></li><li><a href="https://jpmem.github.io/blog/wsus/2020-03-27_01/">SUSDB.mdf が肥大化したときの対処方法について</a></li></ul>]]>
-    </content>
-    <id>https://jpmem.github.io/blog/wsus/2026-08-05_01/</id>
-    <link href="https://jpmem.github.io/blog/wsus/2026-08-05_01/"/>
-    <published>2026-08-04T15:00:00.000Z</published>
-    <summary>
-      <![CDATA[<p>みなさま、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p>
-<p>WSUS データベース (SUSDB) の定期的なメンテナンスは、WSUS の健全性とパフォーマンスを維持するために重要です。しかし、不要な更新プ]]>
-    </summary>
-    <title>WSUS データベース メンテナンス スクリプトのご紹介</title>
-    <updated>2026-12-07T17:21:49.083Z</updated>
+    <updated>2026-12-08T08:15:19.680Z</updated>
   </entry>
 </feed>

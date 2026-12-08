@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+
+  
+  <title>クライアントの状態メッセージについての動作説明 | Japan Microsoft Configuration Manager Support Team Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。 本記事では、Configuration Manager クライアントで状態メッセージ (State Message) が生成され、管理ポイント (MP) を経由してサイト データベースへ適用されるまでの動作と、ログによる追跡方法を説明します。 状態メッセージは、ソフトウェア更新プログラムの">
+<meta property="og:type" content="article">
+<meta property="og:title" content="クライアントの状態メッセージについての動作説明">
+<meta property="og:url" content="https://jpmem.github.io/blog/mecm/20261208_01/index.html">
+<meta property="og:site_name" content="Japan Microsoft Configuration Manager Support Team Blog">
+<meta property="og:description" content="皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。 本記事では、Configuration Manager クライアントで状態メッセージ (State Message) が生成され、管理ポイント (MP) を経由してサイト データベースへ適用されるまでの動作と、ログによる追跡方法を説明します。 状態メッセージは、ソフトウェア更新プログラムの">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-07T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T08:15:19.698Z">
+<meta property="article:author" content="Japan Microsoft Configuration Manager Support Team">
+<meta property="article:tag" content="MECM">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="../../atom.xml" title="Japan Microsoft Configuration Manager Support Team Blog" type="application/atom+xml">
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../icons/favicon-16x16.png">
+    <link rel="manifest" href="../../icons/site.webmanifest">
+    <link rel="mask-icon" href="../../icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="msapplication-config" content="../../icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+  
+  
+    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  
+  
+<link rel="stylesheet" href="../../css/style.css">
+
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "pukpn4pxov");
+</script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="site-header-logo"></div>
+  <div id="site-header-blog-wrapper"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="../../index.html" id="logo">Japan Microsoft Configuration Manager Support Team Blog</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="../../index.html" id="subtitle">日本マイクロソフト Microsoft Configuration Manager / WSUS サポート チームのブログです。</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="../../index.html">Home</a>
+        
+          <a class="main-nav-link" href="https://jpmem.github.io/blog/mecm/20260302_01/">当ブログのアンケート</a>
+        
+          <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/jpintuneblog">JP Intune Support Team Blog</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/configmgrblog">US Configuration Manager Blog</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
+        
+        <a id="nav-search-btn" class="nav-icon" title="検索"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://jpmem.github.io/blog"></form>
+      </div>
+    </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main"><article id="post-mecm/20261208_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="" class="article-date">
+  <time datetime="2026-12-07T15:00:00.000Z" itemprop="datePublished">2026-12-08</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      クライアントの状態メッセージについての動作説明
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="" class="article-date-single">
+  <time datetime="2026-12-07T15:00:00.000Z" itemprop="datePublished">2026-12-08</time>
+</a>
+        / Last update:
+        <a href="" class="article-date-single">    
+    
+    <time datetime="2026-12-07T15:00:00.000Z" itemprop="dateUpdated">2026-12-08</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        
+        
+          <details class="article-toc" open>
+            <summary class="article-toc-title">この記事の内容</summary>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E3%81%AE%E6%B5%81%E3%82%8C"><span class="toc-text">全体の流れ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E%E3%81%AE%E5%89%8D%E6%8F%90"><span class="toc-text">動作説明の前提</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%84%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%81%A8%E3%83%AD%E3%82%B0%E3%81%AE%E8%BF%BD%E8%B7%A1%E6%96%B9%E6%B3%95"><span class="toc-text">各ステップとログの追跡方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%96%A2%E9%80%A3%E3%83%AD%E3%82%B0"><span class="toc-text">関連ログ</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8A%E5%9B%9E%E3%81%AE%E4%BE%8B%E3%81%A7%E8%BF%BD%E8%B7%A1%E3%81%99%E3%82%8B%E7%8A%B6%E6%85%8B%E3%81%A8%E8%AD%98%E5%88%A5%E5%AD%90"><span class="toc-text">今回の例で追跡する状態と識別子</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E3%81%8C%E7%8A%B6%E6%85%8B%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 1 : クライアントのコンポーネントが状態メッセージを生成する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-State-Message-%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E3%81%8C-WMI-%E3%81%AB%E8%A8%98%E9%8C%B2%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 2 : State Message コンポーネントが WMI に記録する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E6%9C%AA%E9%80%81%E4%BF%A1%E3%81%AE%E7%8A%B6%E6%85%8B%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%E3%82%92-MP-%E3%81%B8%E9%80%81%E4%BF%A1%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 3 : 未送信の状態メッセージを MP へ送信する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-MP-%E3%81%8C-SMX-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%82%80"><span class="toc-text">ステップ 4 : MP が SMX ファイルに書き込む</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-5-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88-MP-%E3%81%8C%E3%82%B5%E3%82%A4%E3%83%88-%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%B8%E8%BB%A2%E9%80%81%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 5 : リモート MP がサイト サーバーへ転送する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-6-State-System-%E3%81%8C%E3%82%B5%E3%82%A4%E3%83%88-%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%81%B8%E9%81%A9%E7%94%A8%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 6 : State System がサイト データベースへ適用する</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E3%83%AA%E3%83%B3%E3%82%AF"><span class="toc-text">参考リンク</span></a></li></ol>
+          </details>
+        
+        <p>皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p>
+<p>本記事では、Configuration Manager クライアントで状態メッセージ (State Message) が生成され、管理ポイント (MP) を経由してサイト データベースへ適用されるまでの動作と、ログによる追跡方法を説明します。</p>
+<p>状態メッセージは、ソフトウェア更新プログラムの検出状態やアプリケーションの展開状態などを報告するための仕組みです。イベントを通知するステータス メッセージ (Status Message) とは、用途と処理経路が異なります。両者の違いについては、<a href="https://jpmem.github.io/blog/mecm/20260330_01/">Configuration Manager における運用監視メッセージ</a> もご参照ください。</p>
+<p>今回は、ソフトウェア更新プログラムのスキャン結果から生成された状態メッセージを一例として、クライアントでの記録、送信、MP での受信、サイト側での処理を追跡します。更新プログラムのインストール、スキャン自体の詳細、コンソール表示用の集計、およびサイト間のレプリケーションは対象外です。</p>
+<h2 id="全体の流れ"><a href="#全体の流れ" class="headerlink" title="全体の流れ"></a>全体の流れ</h2><ol>
+<li>クライアントのコンポーネントが状態メッセージを生成します。</li>
+<li>State Message コンポーネントが状態メッセージを WMI に記録します。</li>
+<li>クライアントが未送信の状態メッセージを取り出し、MP へ送信します。</li>
+<li>MP が受信した状態メッセージを SMX ファイルに書き込みます。</li>
+<li>リモート MP が SMX ファイルをサイト サーバーへ転送します。</li>
+<li>サイト サーバーの State System が状態メッセージを処理し、サイト データベースへ適用します。</li>
+</ol>
+<p>状態メッセージは、既定では 15 分間隔の報告サイクルで MP へ送信されます。状態の生成と送信は別の工程なので、クライアントに状態が記録された直後にサイトへ反映されるとは限りません。報告間隔はクライアント設定で変更できます。</p>
+<h2 id="動作説明の前提"><a href="#動作説明の前提" class="headerlink" title="動作説明の前提"></a>動作説明の前提</h2><p>本記事は、クライアントが MP へ直接通信し、その MP がサイト サーバーとは別のサーバーに配置されている構成を対象とします。MP とサイト サーバーが同居する構成では、MP がサイト側の Inbox へ直接書き込むため、ステップ 5 の MP File Dispatch Manager による転送はありません。</p>
+<p>参考: <a href="https://learn.microsoft.com/ja-jp/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment#step-3-the-message-is-received-on-the-management-point-and-then-mp_relay-processes-the-message-and-creates-an-smx-file">ソフトウェア更新プログラムのコンプライアンス評価を追跡する</a></p>
+<blockquote>
+<p>管理ポイントでメッセージが正常に受信されると、 MP_Relay コンポーネントはこのメッセージを処理し、メッセージを SMX ファイルに変換し、管理ポイントがサイト サーバーに併置されているかどうかに応じて、SMX ファイルを適切な場所に移動します。<br>リモート管理ポイント: \SMS\mp\outboxes\StateMsg.box<br>サイト サーバーに併置された管理ポイント: \inboxes\auth\StateSys.box\incoming<br><br>…<br><br>管理ポイントがサイト サーバーに併置されると、これらのファイルは適切な受信トレイ フォルダーに直接移動されるため、MPFDM は関与しません。</p>
+</blockquote>
+<p>以下は、実際の Configuration Manager 環境で、ソフトウェア更新プログラムの検出状態を報告した際の例です。更新が必要であることを示す状態と、その状態をサイトへ正常に報告できたことは、分けて確認します。更新が未インストールであっても、状態メッセージの送信・処理が失敗したという意味ではありません。</p>
+<p>本記事で確認するのは、対象更新の状態が生成され、サイト側で処理されるまでです。この状態の報告成功は、スキャン全体にエラーがなかったことを示すものではありません。</p>
+<h2 id="各ステップとログの追跡方法"><a href="#各ステップとログの追跡方法" class="headerlink" title="各ステップとログの追跡方法"></a>各ステップとログの追跡方法</h2><h3 id="関連ログ"><a href="#関連ログ" class="headerlink" title="関連ログ"></a>関連ログ</h3><table>
+<thead>
+<tr>
+<th>ログ名</th>
+<th>保存場所</th>
+<th>主な用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UpdatesStore.log</td>
+<td>クライアントの %windir%\CCM\Logs</td>
+<td>更新プログラムの検出状態の記録と状態メッセージの生成</td>
+</tr>
+<tr>
+<td>StateMessage.log</td>
+<td>同上</td>
+<td>状態メッセージの WMI への記録と送信処理への引き渡し</td>
+</tr>
+<tr>
+<td>CcmMessaging.log</td>
+<td>同上</td>
+<td>MP への送信と配信結果</td>
+</tr>
+<tr>
+<td>MP_Relay.log</td>
+<td>リモート MP の SMS_CCM\Logs フォルダー</td>
+<td>状態メッセージの受信と SMX ファイルへの書き込み</td>
+</tr>
+<tr>
+<td>MPFDM.log</td>
+<td>同上</td>
+<td>MP の Outbox からサイト サーバーの Inbox への転送</td>
+</tr>
+<tr>
+<td>StateSys.log</td>
+<td>サイト サーバーの Configuration Manager インストール先の Logs フォルダー</td>
+<td>状態メッセージの処理結果</td>
+</tr>
+</tbody></table>
+<p>保存場所はインストール先や役割の配置によって異なります。StateSys.log で処理ファイル名を追跡する場合は、State System の詳細ログが必要です。設定方法は <a href="https://jpmem.github.io/memlog/configmgr/logverbose/verbose_statesys.html">詳細ログの有効化</a> をご参照ください。</p>
+<h3 id="今回の例で追跡する状態と識別子"><a href="#今回の例で追跡する状態と識別子" class="headerlink" title="今回の例で追跡する状態と識別子"></a>今回の例で追跡する状態と識別子</h3><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>更新プログラムの ID &#x2F; TopicID</td>
+<td>1416cf29-62a9-4a76-a790-a7b0cf775586</td>
+</tr>
+<tr>
+<td>TopicType</td>
+<td>500 (更新プログラムの検出状態)</td>
+</tr>
+<tr>
+<td>StateID</td>
+<td>2 (更新プログラムが必要)</td>
+</tr>
+<tr>
+<td>クライアント GUID (匿名化後)</td>
+<td>11111111-2222-3333-4444-555555555555</td>
+</tr>
+<tr>
+<td>受信 XML 内の SerialNumber</td>
+<td>77</td>
+</tr>
+<tr>
+<td>CcmMessaging の送信メッセージ ID</td>
+<td>{700C7B2D-593E-49C3-B8D8-F1C5FA549295}</td>
+</tr>
+<tr>
+<td>MP が生成した SMX ファイル名</td>
+<td>WJEDHNIG.SMX</td>
+</tr>
+<tr>
+<td>StateSys.log に記録された処理ファイル名</td>
+<td>N_WJEDHNIG.SMX</td>
+</tr>
+</tbody></table>
+<p>TopicType は状態の種類、TopicID は報告対象、StateID はその状態を表します。StateID の意味は TopicType ごとに異なるため、数値だけで判断せず組み合わせて確認します。対応は <a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/state-messages">Configuration Manager の状態メッセージ</a> で確認できます。</p>
+<p>SerialNumber、CcmMessaging の送信メッセージ ID、および SMX ファイル名は、それぞれ別の識別子です。1 回の送信には複数の状態メッセージが含まれるため、送信メッセージ ID と個々の状態メッセージが 1 対 1 に対応するわけではありません。</p>
+<p>ログはメッセージ本文のみを掲載し、環境情報を匿名化しています。省略箇所は「行を省略」と示しています。</p>
+<h3 id="ステップ-1-クライアントのコンポーネントが状態メッセージを生成する"><a href="#ステップ-1-クライアントのコンポーネントが状態メッセージを生成する" class="headerlink" title="ステップ 1 : クライアントのコンポーネントが状態メッセージを生成する"></a>ステップ 1 : クライアントのコンポーネントが状態メッセージを生成する</h3><p>ソフトウェア更新プログラムのスキャン結果が得られると、Updates Store が更新プログラムの検出状態を記録し、状態メッセージを生成します。</p>
+<p>UpdatesStore.log では、対象の更新 ID について、状態を新規に記録し、Missing の状態メッセージを生成したことが分かります。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Update status from update (1416cf29-62a9-4a76-a790-a7b0cf775586) hasn&#x27;t been reported before, creating new instance.</span><br><span class="line">Successfully raised state message for update (1416cf29-62a9-4a76-a790-a7b0cf775586) with state (Missing).</span><br></pre></td></tr></table></figure>
+
+<p>Missing は、この更新プログラムが必要であり、未インストールであることを表します。この行は生成元の処理を示しており、MP への送信完了を示すものではありません。</p>
+<p>UpdatesStore.log に生成の記録が見つからない場合は、WUAHandler.log と ScanAgent.log でスキャンの結果と完了を確認します。</p>
+<h3 id="ステップ-2-State-Message-コンポーネントが-WMI-に記録する"><a href="#ステップ-2-State-Message-コンポーネントが-WMI-に記録する" class="headerlink" title="ステップ 2 : State Message コンポーネントが WMI に記録する"></a>ステップ 2 : State Message コンポーネントが WMI に記録する</h3><p>StateMessage.log では、同じ更新 ID が TopicID として記録されます。TopicType 500 と StateID 2 の組み合わせが、ステップ 1 の Missing に対応します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Adding message with TopicType 500:SUM_UPDATE_DETECTION and TopicId 1416cf29-62a9-4a76-a790-a7b0cf775586 to WMI</span><br><span class="line">State message(State ID : 2:UPDATE_MISSING) with TopicType 500:SUM_UPDATE_DETECTION and TopicId 1416cf29-62a9-4a76-a790-a7b0cf775586 has been recorded for SYSTEM, priority 5</span><br></pre></td></tr></table></figure>
+
+<p>状態メッセージは、クライアントの WMI 名前空間 root\ccm\StateMsg の CCM_StateMsg クラスに記録されます。今回の例では、送信前の同じインスタンスで次の値を確認できます。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">MessageSent      : False</span><br><span class="line">（行を省略）</span><br><span class="line">StateID          : 2</span><br><span class="line">TopicID          : 1416cf29-62a9-4a76-a790-a7b0cf775586</span><br><span class="line">TopicIDType      : 3</span><br><span class="line">TopicType        : 500</span><br></pre></td></tr></table></figure>
+
+<p>MessageSent が False であることから、クライアント上では未送信として保持されていることが分かります。生成元の記録がある場合も、同じ TopicType と TopicID の記録を確認すると、生成から WMI への引き継ぎを追跡できます。</p>
+<h3 id="ステップ-3-未送信の状態メッセージを-MP-へ送信する"><a href="#ステップ-3-未送信の状態メッセージを-MP-へ送信する" class="headerlink" title="ステップ 3 : 未送信の状態メッセージを MP へ送信する"></a>ステップ 3 : 未送信の状態メッセージを MP へ送信する</h3><p>State Message コンポーネントは、報告サイクルで未送信の状態メッセージを取り出し、XML 形式のレポートにまとめて送信処理へ渡します。実際に MP と通信するのは CCM Messaging コンポーネントです。</p>
+<p>StateMessage.log では次の記録を確認します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Successfully forwarded State Messages to the MP</span><br><span class="line">Received positive messaging acknowledgement message</span><br></pre></td></tr></table></figure>
+
+<p>続けて CcmMessaging.log で、MP の mp_relayendpoint 宛ての配信結果を確認します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">OutgoingMessage(Queue=&#x27;mp_mp_relayendpoint&#x27;, ID=&#123;700C7B2D-593E-49C3-B8D8-F1C5FA549295&#125;): Delivered successfully to host &#x27;MP01.example.invalid&#x27;.</span><br></pre></td></tr></table></figure>
+
+<p>送信後の WMI 出力では、同じ TopicType、TopicID、StateID を持つインスタンスの MessageSent が True に変わっています。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">MessageSent      : True</span><br><span class="line">（行を省略）</span><br><span class="line">StateID          : 2</span><br><span class="line">TopicID          : 1416cf29-62a9-4a76-a790-a7b0cf775586</span><br><span class="line">TopicIDType      : 3</span><br><span class="line">TopicType        : 500</span><br></pre></td></tr></table></figure>
+
+<p>MessageSent や MP への配送成功は、サイト データベースへの適用完了を示すものではありません。配信に成功していない場合は、CcmMessaging.log で同じ送信メッセージ ID の送信先と結果を追います。配信できている場合は、次の MP 側の受信を確認します。</p>
+<h3 id="ステップ-4-MP-が-SMX-ファイルに書き込む"><a href="#ステップ-4-MP-が-SMX-ファイルに書き込む" class="headerlink" title="ステップ 4 : MP が SMX ファイルに書き込む"></a>ステップ 4 : MP が SMX ファイルに書き込む</h3><p>MP_Relay.log では、受信したレポートの本文と、SMX ファイルへの書き込みを確認します。今回の受信 XML には 55 件の状態メッセージが含まれ、そのうち 1 件に次の値が記録されています。</p>
+<table>
+<thead>
+<tr>
+<th>XML 内の項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ReportHeader の ClientID</td>
+<td>GUID:11111111-2222-3333-4444-555555555555</td>
+</tr>
+<tr>
+<td>StateMessage の SerialNumber</td>
+<td>77</td>
+</tr>
+<tr>
+<td>Topic の ID</td>
+<td>1416cf29-62a9-4a76-a790-a7b0cf775586</td>
+</tr>
+<tr>
+<td>Topic の Type</td>
+<td>500</td>
+</tr>
+<tr>
+<td>State の ID</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p>Topic の ID と Type、State の ID が、クライアント側の TopicID、TopicType、StateID と一致しています。これにより、対象更新の同じ状態が MP に届いたことを確認できます。</p>
+<p>MP_Relay.log では、同じ受信処理に続いて SMX ファイルが書き込まれています。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Inv-Relay Task: Processing message body</span><br><span class="line">Relay: FileType= SMX</span><br><span class="line">Relay: Outbox dir: E:\SMS\mp\outboxes\StateMsg.box</span><br><span class="line">Priority in the message = 5</span><br><span class="line">State Priority Directory = E:\SMS\mp\outboxes\StateMsg.box</span><br><span class="line">State Message reported from client GUID:11111111-2222-3333-4444-555555555555 is written to E:\SMS\mp\outboxes\StateMsg.box\WJEDHNIG.SMX</span><br><span class="line">Relay: Received 0 attachments</span><br><span class="line">Relay: 0 of 0 attachments succesfully processed</span><br><span class="line">Inv-Relay: Task completed successfully</span><br></pre></td></tr></table></figure>
+
+<p>書き込み行のクライアント GUID は、受信 XML の ClientID と一致しています。ここで生成された WJEDHNIG.SMX を、以降の工程で追跡します。</p>
+<p>この構成では、ファイルはまだリモート MP の Outbox にあります。サイト側の処理につなげるため、次に同じファイル名の転送を確認します。書き込み成功が見つからない場合は、受信したクライアント GUID と、その直後の中継処理結果を確認します。</p>
+<h3 id="ステップ-5-リモート-MP-がサイト-サーバーへ転送する"><a href="#ステップ-5-リモート-MP-がサイト-サーバーへ転送する" class="headerlink" title="ステップ 5 : リモート MP がサイト サーバーへ転送する"></a>ステップ 5 : リモート MP がサイト サーバーへ転送する</h3><p>MP File Dispatch Manager は、リモート MP の Outbox に書き込まれたファイルを、サイト サーバーの対応する Inbox へ転送します。</p>
+<p>MPFDM.log では、ステップ 4 と同じ WJEDHNIG.SMX が、サイト サーバーの inboxes\auth\statesys.box\incoming へ転送されたことを確認できます。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">~Moving 1 *.SMX file(s) from E:\SMS\MP\OUTBOXES\statemsg.box\ to \\SITE01.example.invalid\SMS_P01\inboxes\auth\statesys.box\incoming\.</span><br><span class="line">~Moved file E:\SMS\MP\OUTBOXES\statemsg.box\WJEDHNIG.SMX to \\SITE01.example.invalid\SMS_P01\inboxes\auth\statesys.box\incoming\WJEDHNIG.SMX</span><br></pre></td></tr></table></figure>
+
+<p>フォルダーの対応付けだけでなく、対象ファイルの Moved file を確認することがポイントです。MP での書き込み後にサイト側の処理が見つからない場合は、まずこの転送結果を確認します。</p>
+<h3 id="ステップ-6-State-System-がサイト-データベースへ適用する"><a href="#ステップ-6-State-System-がサイト-データベースへ適用する" class="headerlink" title="ステップ 6 : State System がサイト データベースへ適用する"></a>ステップ 6 : State System がサイト データベースへ適用する</h3><p>サイト サーバーの State System (SMS_STATE_SYSTEM) は、受信した SMX ファイル内の状態メッセージを処理します。Microsoft Learn の <a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment#state-message-processing-flow">状態メッセージの処理経路</a> では、State System が XML 本文を spProcessStateReport へ渡し、状態メッセージの種類に応じてデータベースへ反映する仕組みが説明されています。</p>
+<p>今回の StateSys.log では、次の処理結果を確認できます。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Found new state messages to process, starting processing thread</span><br><span class="line">Thread &quot;State Message Processing Thread #0&quot; id:9996 started</span><br><span class="line">total chunks loaded (1)</span><br><span class="line">CMessageProcessor - Processed 55 records with 0 invalid records from sender: GUID:11111111-2222-3333-4444-555555555555, file: N_WJEDHNIG.SMX.</span><br><span class="line">total chunks loaded (0)</span><br><span class="line">Thread &quot;State Message Processing Thread #0&quot; id:9996 terminated normally</span><br></pre></td></tr></table></figure>
+
+<p>この例では、サイト側の処理結果には N_ が付いたファイル名が記録されています。転送した WJEDHNIG.SMX に対して、ファイル名の共通部分と送信元クライアント GUID が一致しています。受信 XML の件数と同じ 55 件が、不正レコード 0 件で処理されています。</p>
+<p>これらの記録から、対象更新を含むレポートがサイト側で正常に処理されたことを確認できます。</p>
+<p>処理結果が見つからない場合は、詳細ログの有効化状況、送信元 GUID、ファイル名、および同じ処理スレッドの記録を確認します。MP への配送成功や Inbox からファイルが消えたことだけでなく、サイト側の処理結果まで確認すると、どの工程まで進んだかを追跡できます。</p>
+<h2 id="参考リンク"><a href="#参考リンク" class="headerlink" title="参考リンク"></a>参考リンク</h2><ul>
+<li><a href="https://jpmem.github.io/blog/mecm/20260330_01/">Configuration Manager における運用監視メッセージ</a></li>
+<li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/setup-migrate-backup-recovery/state-messaging-description">Description of state messaging in Configuration Manager</a></li>
+<li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/track-software-update-compliance-assessment">Track software update compliance assessment</a></li>
+<li><a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/state-messages">State messages in Configuration Manager</a></li>
+<li><a href="https://jpmem.github.io/memlog/configmgr/logverbose/verbose_statesys.html">Configuration Manager 状態メッセージ (StateSys) ログの詳細化方法について</a></li>
+<li><a href="https://learn.microsoft.com/troubleshoot/mem/configmgr/update-management/enable-verbose-logging">Enable verbose logging and configure SQL Server Profiler for troubleshooting</a></li>
+<li><a href="https://learn.microsoft.com/intune/configmgr/core/plan-design/hierarchy/log-files">Log file reference</a></li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20261208_01/" data-id="cuiduCcdJQMn2BENDwHTXe3Mh" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="../20261202_01/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前の記事</strong>
+      <div class="article-nav-title">クライアントのステータス メッセージ通知についての動作説明</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">カテゴリ</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/">Configuration Manager</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/">OS 展開</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/">デバイス コンプライアンス</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/">リアルタイム管理 (CMPivot/PowerShell)</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">タグ</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/OS-%E5%B1%95%E9%96%8B/" rel="tag">OS 展開</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88/" rel="tag">チェックポイント</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%99%E3%83%BC%E3%82%B7%E3%83%83%E3%82%AF-%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8/" rel="tag">ベーシック ナレッジ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">リリースのお知らせ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/" rel="tag">共同管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0/" rel="tag">更新プログラム</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A7%8B%E7%AF%89%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" rel="tag">構築マニュアル</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E8%87%AA%E7%BF%92%E6%9B%B8%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA/" rel="tag">自習書シリーズ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%81%8B%E5%96%B6%E3%81%8B%E3%82%89%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">運営からのお知らせ</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">アーカイブ</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2026/">2026</a><span class="archive-list-count">36</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2025/">2025</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2024/">2024</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2023/">2023</a><span class="archive-list-count">30</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2022/">2022</a><span class="archive-list-count">41</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2021/">2021</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2020/">2020</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2019/">2019</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2018/">2018</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2017/">2017</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2016/">2016</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2015/">2015</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2014/">2014</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2013/">2013</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2012/">2012</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2011/">2011</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 Japan Microsoft Configuration Manager Support Team<br>      
+    </div>
+  </div>
+</footer>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="../../index.html" class="mobile-nav-link">Home</a>
+  
+    <a href="https://jpmem.github.io/blog/mecm/20260302_01/" class="mobile-nav-link">当ブログのアンケート</a>
+  
+    <a href="https://cssjpn.github.io/" class="mobile-nav-link">サポート情報</a>
+  
+    <a href="https://aka.ms/jpintuneblog" class="mobile-nav-link">JP Intune Support Team Blog</a>
+  
+    <a href="https://aka.ms/configmgrblog" class="mobile-nav-link">US Configuration Manager Blog</a>
+  
+</nav>
+    
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+
+
+<script src="../../js/script.js"></script>
+
+<script type="module">
+  const mermaidSyntax = /^(?:architecture-beta|block-beta|C4Context|C4Container|C4Component|C4Deployment|classDiagram|erDiagram|flowchart|gantt|gitGraph|journey|kanban|mindmap|packet-beta|pie|quadrantChart|requirementDiagram|sankey-beta|sequenceDiagram|stateDiagram(?:-v2)?|timeline|xychart-beta)\b/;
+  const mermaidBlocks = Array.from(document.querySelectorAll('figure.highlight'), (block) => {
+    const lines = block.querySelectorAll('.code .line');
+    const source = Array.from(lines, (line) => line.textContent).join('\n').trim();
+
+    return { block, source };
+  }).filter(({ source }) => mermaidSyntax.test(source));
+
+  if (mermaidBlocks.length > 0) {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    const diagrams = [];
+
+    mermaidBlocks.forEach(({ block, source }) => {
+      const diagram = document.createElement('div');
+
+      diagram.className = 'mermaid';
+      diagram.textContent = source;
+      block.replaceWith(diagram);
+      diagrams.push(diagram);
+    });
+
+    mermaid.initialize({ startOnLoad: false });
+    await mermaid.run({ nodes: diagrams });
+  }
+</script>
+
+
+
+  </div>
+</body>
+</html>
