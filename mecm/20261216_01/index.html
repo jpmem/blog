@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+
+  
+  <title>共同管理ポリシー適用の動作説明 | Japan Microsoft Configuration Manager Support Team Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。 本記事では、Microsoft Entra ハイブリッド参加済みの Configuration Manager クライアントを、共同管理ポリシーによって Microsoft Intune へ自動登録するパターンを扱います。ポリシーのダウンロードと設定の評価・適用から、登録成功と共同管理の有">
+<meta property="og:type" content="article">
+<meta property="og:title" content="共同管理ポリシー適用の動作説明">
+<meta property="og:url" content="https://jpmem.github.io/blog/mecm/20261216_01/index.html">
+<meta property="og:site_name" content="Japan Microsoft Configuration Manager Support Team Blog">
+<meta property="og:description" content="皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。 本記事では、Microsoft Entra ハイブリッド参加済みの Configuration Manager クライアントを、共同管理ポリシーによって Microsoft Intune へ自動登録するパターンを扱います。ポリシーのダウンロードと設定の評価・適用から、登録成功と共同管理の有">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-15T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T04:33:41.279Z">
+<meta property="article:author" content="Japan Microsoft Configuration Manager Support Team">
+<meta property="article:tag" content="MECM">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="../../atom.xml" title="Japan Microsoft Configuration Manager Support Team Blog" type="application/atom+xml">
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../icons/favicon-16x16.png">
+    <link rel="manifest" href="../../icons/site.webmanifest">
+    <link rel="mask-icon" href="../../icons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="../../icons/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="msapplication-config" content="../../icons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+  
+  
+    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  
+  
+<link rel="stylesheet" href="../../css/style.css">
+
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "pukpn4pxov");
+</script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="site-header-logo"></div>
+  <div id="site-header-blog-wrapper"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="../../index.html" id="logo">Japan Microsoft Configuration Manager Support Team Blog</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="../../index.html" id="subtitle">日本マイクロソフト Microsoft Configuration Manager / WSUS サポート チームのブログです。</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="../../index.html">Home</a>
+        
+          <a class="main-nav-link" href="https://jpmem.github.io/blog/mecm/20260302_01/">当ブログのアンケート</a>
+        
+          <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/jpintuneblog">JP Intune Support Team Blog</a>
+        
+          <a class="main-nav-link" href="https://aka.ms/configmgrblog">US Configuration Manager Blog</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
+        
+        <a id="nav-search-btn" class="nav-icon" title="検索"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://jpmem.github.io/blog"></form>
+      </div>
+    </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main"><article id="post-mecm/20261216_01" class="article article-type-post" itemscope itemprop="blogPost">
+  <div class="article-meta">
+    <a href="" class="article-date">
+  <time datetime="2026-12-15T15:00:00.000Z" itemprop="datePublished">2026-12-16</time>
+</a>
+    <!-- 
+  <div class="article-category">
+    <a class="article-category-link" href="../../categories/Configuration-Manager/">Configuration Manager</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a>►<a class="article-category-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a>
+  </div>
+ -->
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header-single">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      共同管理ポリシー適用の動作説明
+    </h1>
+  
+
+      </header>
+      <div class="article-share">
+        Published:
+        <a href="" class="article-date-single">
+  <time datetime="2026-12-15T15:00:00.000Z" itemprop="datePublished">2026-12-16</time>
+</a>
+        / Last update:
+        <a href="" class="article-date-single">    
+    
+    <time datetime="2026-12-15T15:00:00.000Z" itemprop="dateUpdated">2026-12-16</time>
+    
+</a>
+      </div>
+    
+    <div class="article-entry" itemprop="articleBody" style="overflow-wrap: break-word">
+      
+        
+        
+          <details class="article-toc" open>
+            <summary class="article-toc-title">この記事の内容</summary>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E3%81%AE%E6%B5%81%E3%82%8C"><span class="toc-text">全体の流れ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E%E3%81%AE%E5%89%8D%E6%8F%90"><span class="toc-text">動作説明の前提</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%84%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%81%A8%E3%83%AD%E3%82%B0%E3%81%AE%E8%BF%BD%E8%B7%A1%E6%96%B9%E6%B3%95"><span class="toc-text">各ステップとログの追跡方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%96%A2%E9%80%A3%E3%83%AD%E3%82%B0"><span class="toc-text">関連ログ</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%83%AD%E3%82%B0%E9%96%93%E3%81%A7%E8%BF%BD%E8%B7%A1%E3%81%99%E3%82%8B-ID"><span class="toc-text">ログ間で追跡する ID</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-1-%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 1 : 共同管理ポリシーをダウンロードする</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-2-SettingsAgent-%E3%81%8C%E8%A8%AD%E5%AE%9A%E3%82%92%E8%A9%95%E4%BE%A1%E3%81%97%E3%80%81%E9%81%A9%E7%94%A8%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 2 : SettingsAgent が設定を評価し、適用する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-3-%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86%E3%81%AE%E8%87%AA%E5%8B%95%E7%99%BB%E9%8C%B2%E3%82%92%E3%82%AA%E3%83%B3%E3%81%AB%E3%81%99%E3%82%8B%E8%A8%AD%E5%AE%9A%E3%82%92%E5%87%A6%E7%90%86%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 3 : 共同管理の自動登録をオンにする設定を処理する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-4-Microsoft-Entra-%E5%8F%82%E5%8A%A0%E6%83%85%E5%A0%B1%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%97%E3%80%81MDM-%E7%99%BB%E9%8C%B2%E3%82%92%E9%96%8B%E5%A7%8B%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 4 : Microsoft Entra 参加情報を確認し、MDM 登録を開始する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-5-MDM-%E7%99%BB%E9%8C%B2%E3%81%AE%E6%88%90%E5%8A%9F%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 5 : MDM 登録の成功を確認する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B9%E3%83%86%E3%83%83%E3%83%97-6-%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86%E3%81%AE%E6%9C%89%E5%8A%B9%E5%8C%96%E3%81%A8%E7%8A%B6%E6%85%8B%E5%A0%B1%E5%91%8A%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B"><span class="toc-text">ステップ 6 : 共同管理の有効化と状態報告を確認する</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E3%83%AA%E3%83%B3%E3%82%AF"><span class="toc-text">参考リンク</span></a></li></ol>
+          </details>
+        
+        <p>皆様、こんにちは。Configuration Manager &#x2F; WSUS サポート チームです。</p>
+<p>本記事では、Microsoft Entra ハイブリッド参加済みの Configuration Manager クライアントを、共同管理ポリシーによって Microsoft Intune へ自動登録するパターンを扱います。ポリシーのダウンロードと設定の評価・適用から、登録成功と共同管理の有効化までの処理をご案内します。特に、SettingsAgent.log の評価・適用と CoManagementHandler.log の登録処理とのつながりを説明します。</p>
+<p>共同管理の一般的な構成手順、Microsoft Entra 参加の構築手順、および個々のワークロードの後続処理は対象外です。構成方法は、<a href="https://learn.microsoft.com/intune/configmgr/comanage/how-to-enable">共同管理を有効にする</a>と、関連記事の<a href="https://jpmem.github.io/blog/mecm/20220321_01/">Configuration Manager における共同管理機能について</a>をご参照ください。</p>
+<h2 id="全体の流れ"><a href="#全体の流れ" class="headerlink" title="全体の流れ"></a>全体の流れ</h2><p>モバイル デバイス管理 (MDM) への自動登録は、次の順序で進みます。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">flowchart TB</span><br><span class="line">%%&#123;init: &#123;&quot;themeVariables&quot;: &#123;&quot;fontSize&quot;: &quot;14px&quot;&#125;, &quot;flowchart&quot;: &#123;&quot;rankSpacing&quot;: 12, &quot;nodeSpacing&quot;: 12, &quot;padding&quot;: 6&#125;&#125;&#125;%%</span><br><span class="line">	A[&quot;1. 共同管理ポリシーの&lt;br/&gt;ダウンロード&quot;]</span><br><span class="line">	B[&quot;2. SettingsAgent による&lt;br/&gt;評価・適用&quot;]</span><br><span class="line">	C[&quot;3. 自動登録をオン&quot;]</span><br><span class="line">	D[&quot;4. Microsoft Entra 参加情報の&lt;br/&gt;確認・MDM 登録開始&quot;]</span><br><span class="line">	E[&quot;5. MDM 登録成功&quot;]</span><br><span class="line">	F[&quot;6. 共同管理の有効化・状態報告&quot;]</span><br><span class="line">	A --&gt; B --&gt; C --&gt; D --&gt; E --&gt; F</span><br></pre></td></tr></table></figure>
+
+<p>MDM への登録と、共同管理ポリシーの設定適用は別の工程です。設定の適用が成功した後も、登録処理の結果を続けて確認します。</p>
+<h2 id="動作説明の前提"><a href="#動作説明の前提" class="headerlink" title="動作説明の前提"></a>動作説明の前提</h2><p>共同管理では、同じ Windows クライアントを Configuration Manager と Intune の両方で管理します。共同管理の有効化には、次の両方が必要です。</p>
+<ul>
+<li>Configuration Manager から共同管理を有効にするポリシーが配布され、クライアントで受信・適用されていること。</li>
+<li>クライアントが Intune に MDM 登録されていること。</li>
+</ul>
+<p>このほか、Microsoft Entra 参加または Microsoft Entra ハイブリッド参加などの<a href="https://learn.microsoft.com/intune/configmgr/comanage/overview#prerequisites">前提条件</a>を満たしている必要があります。</p>
+<p>掲載するログでは、クライアントは自動登録用ポリシーを処理する前から Microsoft Entra 参加情報を取得できており、自動登録用ポリシーの適用に伴って登録処理を開始しています。</p>
+<p>Configuration Manager の自動登録では Microsoft Entra デバイス トークンを使用するため、ユーザーのサインインを待つ必要はありません。自動登録の対象は [パイロット]、[すべて]、[なし] の設定で制御し、[パイロット] では Intune 自動登録コレクションのメンバーが対象になります。また、登録タイミングはランダム化されるため、すべてのクライアントでポリシー受信直後に登録が始まるわけではありません。詳細は<a href="https://learn.microsoft.com/intune/configmgr/comanage/how-to-enable">共同管理を有効にする</a>をご参照ください。</p>
+<h2 id="各ステップとログの追跡方法"><a href="#各ステップとログの追跡方法" class="headerlink" title="各ステップとログの追跡方法"></a>各ステップとログの追跡方法</h2><h3 id="関連ログ"><a href="#関連ログ" class="headerlink" title="関連ログ"></a>関連ログ</h3><table>
+<thead>
+<tr>
+<th>ログ名</th>
+<th>既定の保存場所</th>
+<th>主な用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PolicyAgent.log</td>
+<td>C:\Windows\CCM\Logs</td>
+<td>ポリシーのダウンロード、コンパイル、および適用を確認します。</td>
+</tr>
+<tr>
+<td>SettingsAgent.log</td>
+<td>C:\Windows\CCM\Logs</td>
+<td>共同管理設定の適用可否、設定値の評価、および適用処理の結果を確認します。</td>
+</tr>
+<tr>
+<td>CoManagementHandler.log</td>
+<td>C:\Windows\CCM\Logs</td>
+<td>自動登録の設定値、Microsoft Entra 参加情報、MDM 登録、および共同管理の状態報告を確認します。</td>
+</tr>
+</tbody></table>
+<p>登録が進まない場合には、Windows のイベント ビューアーで [アプリケーションとサービス ログ] - [Microsoft] - [Windows] - [DeviceManagement-Enterprise-Diagnostics-Provider] - [Admin] も確認します。Microsoft Entra 参加に関する確認先は、<a href="https://learn.microsoft.com/troubleshoot/mem/intune/comanage-configmgr/troubleshoot-co-management-auto-enrolling">既存の Configuration Manager デバイスの自動登録のトラブルシューティング</a>をご参照ください。</p>
+<h3 id="ログ間で追跡する-ID"><a href="#ログ間で追跡する-ID" class="headerlink" title="ログ間で追跡する ID"></a>ログ間で追跡する ID</h3><p>次の値は、記事内で一貫して匿名化しています。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>記事内の値</th>
+<th>対応関係</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>設定のスコープ ID</td>
+<td>ScopeId_11111111-1111-1111-1111-111111111111</td>
+<td>設定ポリシーを識別する名前の一部です。</td>
+</tr>
+<tr>
+<td>自動登録用の設定ポリシー</td>
+<td>ConfigurationPolicy_22222222-2222-2222-2222-222222222222</td>
+<td>PolicyAgent.log の取得対象と、後続ログの ModelName、assignment の対象を関連付けます。</td>
+</tr>
+<tr>
+<td>設定の割り当て ID</td>
+<td>{33333333-3333-3333-3333-333333333333}</td>
+<td>SettingsAgent.log 内の評価開始から適用結果までを追跡します。</td>
+</tr>
+</tbody></table>
+<p>PolicyAgent.log の対象には末尾に &#x2F;VI が付きます。SettingsAgent.log の Saved SettingAssignment に記録される ModelName と AssignmentId を使うと、取得した設定と、その評価・適用処理を対応付けられます。</p>
+<p>以下の抜粋は log message のみです。環境を識別できる ID、管理ポイント名、ユーザー情報は匿名化し、途中の行を省略した箇所は「(中略)」で示しています。</p>
+<div class="alert is-info">
+<p class="alert-title">注意</p>
+<p>ログには Microsoft Entra ID の旧名称である Azure Active Directory (AAD) が残っている場合がありますが、いずれも Microsoft Entra ID を指します。</p>
+</div>
+
+<h3 id="ステップ-1-共同管理ポリシーをダウンロードする"><a href="#ステップ-1-共同管理ポリシーをダウンロードする" class="headerlink" title="ステップ 1 : 共同管理ポリシーをダウンロードする"></a>ステップ 1 : 共同管理ポリシーをダウンロードする</h3><p>クライアントが管理ポイントからポリシーを取得します。PolicyAgent.log で、対象ポリシーのダウンロードと、その後のコンパイル、適用を確認します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Downloading http://MP01.example.invalid/SMS_MP/.sms_pol?ScopeId_11111111-1111-1111-1111-111111111111/ConfigurationPolicy_22222222-2222-2222-2222-222222222222/VI.SHA256:5E13B1874FDC088B2F9BD4D1642FE1595B509C717C6F6EC61521385D22FAC901 (priority 1) to C:\WINDOWS\CCM\Staging\ScopeId_11111111-1111-1111-1111-111111111111-ConfigurationPolicy_22222222-2222-2222-2222-222222222222-VI.2.00.tmp using HTTP</span><br><span class="line">(中略)</span><br><span class="line">Compiling &#x27;C:\WINDOWS\CCM\Staging\ScopeId_11111111-1111-1111-1111-111111111111-ConfigurationPolicy_22222222-2222-2222-2222-222222222222-VI.2.00.tmp&#x27; for user &#x27;S-1-5-18&#x27;</span><br><span class="line">(中略)</span><br><span class="line">Applying policy ScopeId_11111111-1111-1111-1111-111111111111/ConfigurationPolicy_22222222-2222-2222-2222-222222222222/VI</span><br><span class="line">(中略)</span><br><span class="line">Policy state for [ScopeId_11111111-1111-1111-1111-111111111111/ConfigurationPolicy_22222222-2222-2222-2222-222222222222/VI] is changed to [Active]</span><br></pre></td></tr></table></figure>
+
+<p>Downloading は転送の開始を示します。続くコンパイルと Active への遷移まで確認することで、取得後の処理に進んだことが分かります。対象の記録がない場合は、共同管理の自動登録対象と、クライアントのポリシー取得状況を確認します。転送が失敗している場合は、同じポリシー ID の後続メッセージで結果を確認します。</p>
+<h3 id="ステップ-2-SettingsAgent-が設定を評価し、適用する"><a href="#ステップ-2-SettingsAgent-が設定を評価し、適用する" class="headerlink" title="ステップ 2 : SettingsAgent が設定を評価し、適用する"></a>ステップ 2 : SettingsAgent が設定を評価し、適用する</h3><p>SettingsAgent は設定の適用可否を確認し、現在の状態を評価したうえで、必要な設定を適用します。SettingsAgent.log の AssignmentId と ModelName を対応付けて追跡します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">[Assignment:&#123;33333333-3333-3333-3333-333333333333&#125;] Received message of &#x27;Evaluation&#x27; for user &#x27;SYSTEM&#x27;</span><br><span class="line">(中略)</span><br><span class="line">Assignment[&#123;33333333-3333-3333-3333-333333333333&#125;] with DisplayName &#x27;CoMgmtSettingsPilotAutoEnroll&#x27; ApplicabilityCondition evaluation result: applicable</span><br><span class="line">(中略)</span><br><span class="line">Saved SettingAssignment (SAId: 2, AssignmentId: &#123;33333333-3333-3333-3333-333333333333&#125;, DisplayName: CoMgmtSettingsPilotAutoEnroll, ModelName: ScopeId_11111111-1111-1111-1111-111111111111/ConfigurationPolicy_22222222-2222-2222-2222-222222222222, Revision: 5)</span><br><span class="line">(中略)</span><br><span class="line">=== Detection ([Assignment: &#123;33333333-3333-3333-3333-333333333333&#125;, Revision :5, User: SYSTEM, appDesiredState: Unknown]) started ===</span><br><span class="line">(中略)</span><br><span class="line">=== Detection ([Assignment: &#123;33333333-3333-3333-3333-333333333333&#125;, Revision :5, User: SYSTEM, appDesiredState: Unknown]) succeeded. State NonCompliant ===</span><br><span class="line">=== Enforcement ([Assignment: &#123;33333333-3333-3333-3333-333333333333&#125;, Revision :5, User: SYSTEM, appDesiredState: Unknown]) started ===</span><br><span class="line">(中略)</span><br><span class="line">=== Enforcement ([Assignment: &#123;33333333-3333-3333-3333-333333333333&#125;, Revision :5, User: SYSTEM, appDesiredState: Unknown]) succeeded. State NonCompliant ===</span><br></pre></td></tr></table></figure>
+
+<p>applicable は設定を適用できるという判定です。Detection は現在の状態の評価、Enforcement は設定の適用処理を示します。</p>
+<p>この抜粋では適用処理は succeeded ですが、状態は NonCompliant のままです。続くステップで、自動登録の設定値と登録処理の結果を確認します。評価や適用処理が失敗している場合には、同じ割り当て ID のエラーと、CoManagementHandler.log の処理状況を確認します。</p>
+<h3 id="ステップ-3-共同管理の自動登録をオンにする設定を処理する"><a href="#ステップ-3-共同管理の自動登録をオンにする設定を処理する" class="headerlink" title="ステップ 3 : 共同管理の自動登録をオンにする設定を処理する"></a>ステップ 3 : 共同管理の自動登録をオンにする設定を処理する</h3><p>共同管理の設定は CoManagementHandler.log でも処理されます。今回のログでは、先に別の共同管理ポリシーで次の値が記録されていました。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Merged value for setting &#x27;CoManagementSettings_AutoEnroll&#x27; is &#x27;False&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>その後、自動登録用の設定ポリシーが適用されると、次のように AutoEnroll が true となり、登録処理がキューに登録されます。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">Processing SET for assignment (ScopeId_11111111-1111-1111-1111-111111111111/ConfigurationPolicy_22222222-2222-2222-2222-222222222222 : 5)</span><br><span class="line">(中略)</span><br><span class="line">Merged value for setting &#x27;CoManagementSettings_AutoEnroll&#x27; is &#x27;true&#x27;</span><br><span class="line">(中略)</span><br><span class="line">Merged value for setting &#x27;CoManagementSettings_Allow&#x27; is &#x27;true&#x27;</span><br><span class="line">(中略)</span><br><span class="line">Merged value for setting &#x27;CoManagementSettings_Capabilities&#x27; is &#x27;8261&#x27;</span><br><span class="line">(中略)</span><br><span class="line">Randomizing enrollment time for pilot</span><br><span class="line">Randomized time returned is now</span><br><span class="line">Either randomization duration is 0 or randomized time is now.</span><br><span class="line">Started MDM enrollment thread.</span><br><span class="line">(中略)</span><br><span class="line">Successfully queued MDM auto enrollment</span><br></pre></td></tr></table></figure>
+
+<p>SettingsAgent.log と同じ設定ポリシー名を確認できます。この例ではパイロット向けの登録タイミングの判定後、登録スレッドを開始しています。SettingsAgent の適用処理と MDM 登録処理は、ログ上でも一部が並行して進みます。</p>
+<p>AutoEnroll が False の場合と、true で登録がキューに入った場合を分けて確認します。キューへの登録は MDM 登録の完了ではないため、次の登録開始メッセージに進みます。</p>
+<h3 id="ステップ-4-Microsoft-Entra-参加情報を確認し、MDM-登録を開始する"><a href="#ステップ-4-Microsoft-Entra-参加情報を確認し、MDM-登録を開始する" class="headerlink" title="ステップ 4 : Microsoft Entra 参加情報を確認し、MDM 登録を開始する"></a>ステップ 4 : Microsoft Entra 参加情報を確認し、MDM 登録を開始する</h3><p>CoManagementHandler.log で Microsoft Entra 参加情報と登録先を確認し、デバイスの資格情報を使った登録処理の開始を追跡します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">AAD-Join Info: type = 1</span><br><span class="line">	DeviceId = &#x27;44444444-4444-4444-4444-444444444444&#x27;</span><br><span class="line">	TenantId = &#x27;55555555-5555-5555-5555-555555555555&#x27;</span><br><span class="line">	JoinUserEmail = &#x27;user@example.invalid&#x27;</span><br><span class="line">	TenantName = &#x27;(null)&#x27;</span><br><span class="line">	EnrollmentUrl = &#x27;https://enrollment.manage.microsoft.com/EnrollmentServer/Discovery.svc&#x27;</span><br><span class="line"></span><br><span class="line">(中略)</span><br><span class="line">Enrolling device to MDM... Try #1 out of 3</span><br><span class="line">(中略)</span><br><span class="line">Enrolling device with RegisterDeviceWithManagementUsingAADDeviceCredentials</span><br></pre></td></tr></table></figure>
+
+<p>今回の登録開始は、ステップ 3 の自動登録設定の処理に続くものです。AAD-Join Info は参加情報の取得結果であり、参加処理の成功イベントそのものではありません。</p>
+<p>参加状態が整わず登録に進めない場合は、Microsoft Entra 参加の状態と、前掲の自動登録のトラブルシューティング資料を確認します。登録開始後にエラーが記録された場合には、CoManagementHandler.log と Windows の MDM イベント ログで登録結果を確認します。</p>
+<h3 id="ステップ-5-MDM-登録の成功を確認する"><a href="#ステップ-5-MDM-登録の成功を確認する" class="headerlink" title="ステップ 5 : MDM 登録の成功を確認する"></a>ステップ 5 : MDM 登録の成功を確認する</h3><p>登録開始後は CoManagementHandler.log の MDM enrollment succeeded を確認します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">MDM enrollment succeeded</span><br><span class="line">(中略)</span><br><span class="line">Management URL retrieved: https://r.manage.microsoft.com/devicegatewayproxy/cimhandler.ashx</span><br><span class="line">(中略)</span><br><span class="line">MEM authority detected in CSP.</span><br></pre></td></tr></table></figure>
+
+<p>MDM enrollment succeeded が登録成功を示します。加えて、Intune の管理 URL を取得し、管理機関を検出したことを確認できます。</p>
+<p>登録開始だけが記録され、成功が確認できない場合は、同じ登録試行の後続の結果とエラーを確認します。一時的な途中のメッセージだけではなく、登録処理の最終結果まで追跡することが重要です。</p>
+<h3 id="ステップ-6-共同管理の有効化と状態報告を確認する"><a href="#ステップ-6-共同管理の有効化と状態報告を確認する" class="headerlink" title="ステップ 6 : 共同管理の有効化と状態報告を確認する"></a>ステップ 6 : 共同管理の有効化と状態報告を確認する</h3><p>MDM 登録の成功に続き、CoManagementHandler.log の状態報告を確認します。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Report detail: &lt;ClientCoManagementMessage&gt;&lt;MDMEnrollment&gt;&lt;Enrolled Value=&quot;1&quot; /&gt;&lt;Provisioned Value=&quot;0&quot; /&gt;&lt;ServiceUri Value=&quot;https://enrollment.manage.microsoft.com/enrollmentserver/discovery.svc&quot; /&gt;&lt;RegistrationKind Value=&quot;6&quot; /&gt;&lt;ScheduledEnrollTime Value=&quot;&quot; /&gt;&lt;ErrorCode Value=&quot;0&quot; /&gt;&lt;ErrorDetail Value=&quot;&quot; /&gt;&lt;EnrollmentRequestType Value=&quot;0&quot; /&gt;&lt;/MDMEnrollment&gt;&lt;CoMgmtPolicy&gt;&lt;Enabled Value=&quot;1&quot; /&gt;&lt;PolicyReceived Value=&quot;1&quot; /&gt;&lt;WorkloadFlags Value=&quot;8261&quot; /&gt;&lt;/CoMgmtPolicy&gt;&lt;/ClientCoManagementMessage&gt;</span><br></pre></td></tr></table></figure>
+
+<p>この報告では、MDMEnrollment の Enrolled が 1、CoMgmtPolicy の Enabled と PolicyReceived がいずれも 1 です。MDM 登録、共同管理の有効化、およびポリシー受信の状態を合わせて確認できます。WorkloadFlags の 8261 は今回の設定値であり、すべての環境に共通する成功判定値ではありません。</p>
+<p>この例では Provisioned は 0 ですが、MDM enrollment succeeded と、Enrolled、Enabled、PolicyReceived がいずれも 1 であることを組み合わせて、MDM 登録成功と共同管理の有効化を確認できます。</p>
+<p>後続のクライアント起動時にも、次の記録があります。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Device is enrolled.</span><br></pre></td></tr></table></figure>
+
+<p>Enabled や Enrolled が 0 の場合には、ポリシー受信、自動登録設定、および MDM 登録結果のどこまで進んでいるかを各ステップに沿って確認します。共同管理の有効化にあたって、すべてのワークロードを同時に Intune へ切り替える必要はありません。</p>
+<h2 id="参考リンク"><a href="#参考リンク" class="headerlink" title="参考リンク"></a>参考リンク</h2><ul>
+<li><a href="https://learn.microsoft.com/intune/configmgr/comanage/how-to-enable">共同管理を有効にする</a></li>
+<li><a href="https://learn.microsoft.com/intune/configmgr/comanage/overview">共同管理の概要と前提条件</a></li>
+<li><a href="https://learn.microsoft.com/intune/configmgr/comanage/tutorial-co-manage-clients">チュートリアル: 既存の Configuration Manager クライアントの共同管理を有効にする</a></li>
+<li><a href="https://learn.microsoft.com/troubleshoot/mem/intune/comanage-configmgr/troubleshoot-co-management-auto-enrolling">既存の Configuration Manager デバイスの自動登録のトラブルシューティング</a></li>
+<li><a href="https://jpmem.github.io/blog/mecm/20220321_01/">Configuration Manager における共同管理機能について</a></li>
+<li><a href="https://jpmem.github.io/blog/mecm/20220529_01/">MEM における共同管理のよくある質問 (FAQ) とトラブルシューティング</a></li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://jpmem.github.io/blog/mecm/20261216_01/" data-id="cuideWUMWHqnf22pZsM2S2ZS1" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="../20261215_01/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前の記事</strong>
+      <div class="article-nav-title">Configuration Manager Current Branch 2609 の再リリースのお知らせ</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">カテゴリ</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/">Configuration Manager</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/">OS 展開</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/OS-%E5%B1%95%E9%96%8B/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/">アプリケーション管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/">クライアント管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/">クラウド管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/">サーバー インフラストラクチャ</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC-%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%83%81%E3%83%A3/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/">ソフトウェア更新プログラム管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/">デバイス コンプライアンス</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9-%E3%82%B3%E3%83%B3%E3%83%97%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B9/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/">リアルタイム管理 (CMPivot/PowerShell)</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E7%AE%A1%E7%90%86-CMPivot-PowerShell/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/">共同管理</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Configuration-Manager/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/">Windows Server Update Services</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">トラブルシューティング</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E5%8B%95%E4%BD%9C%E8%AA%AC%E6%98%8E/">動作説明</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Windows-Server-Update-Services/%E6%93%8D%E4%BD%9C%E6%89%8B%E9%A0%86/">操作手順</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">タグ</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/CMG/" rel="tag">CMG</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/MECM/" rel="tag">MECM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/OS-%E5%B1%95%E9%96%8B/" rel="tag">OS 展開</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/WSUS/" rel="tag">WSUS</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88/" rel="tag">チェックポイント</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%99%E3%83%BC%E3%82%B7%E3%83%83%E3%82%AF-%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8/" rel="tag">ベーシック ナレッジ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">リリースのお知らせ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E4%BD%BF%E3%81%84%E6%96%B9/" rel="tag">使い方</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%85%B1%E5%90%8C%E7%AE%A1%E7%90%86/" rel="tag">共同管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%9B%B4%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0/" rel="tag">更新プログラム</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A7%8B%E7%AF%89%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" rel="tag">構築マニュアル</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E8%87%AA%E7%BF%92%E6%9B%B8%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA/" rel="tag">自習書シリーズ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%81%8B%E5%96%B6%E3%81%8B%E3%82%89%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/" rel="tag">運営からのお知らせ</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">アーカイブ</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2026/">2026</a><span class="archive-list-count">38</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2025/">2025</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2024/">2024</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2023/">2023</a><span class="archive-list-count">30</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2022/">2022</a><span class="archive-list-count">41</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2021/">2021</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2020/">2020</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2019/">2019</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2018/">2018</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2017/">2017</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2016/">2016</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2015/">2015</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2014/">2014</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2013/">2013</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2012/">2012</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="../../archives/2011/">2011</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 Japan Microsoft Configuration Manager Support Team<br>      
+    </div>
+  </div>
+</footer>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="../../index.html" class="mobile-nav-link">Home</a>
+  
+    <a href="https://jpmem.github.io/blog/mecm/20260302_01/" class="mobile-nav-link">当ブログのアンケート</a>
+  
+    <a href="https://cssjpn.github.io/" class="mobile-nav-link">サポート情報</a>
+  
+    <a href="https://aka.ms/jpintuneblog" class="mobile-nav-link">JP Intune Support Team Blog</a>
+  
+    <a href="https://aka.ms/configmgrblog" class="mobile-nav-link">US Configuration Manager Blog</a>
+  
+</nav>
+    
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+
+
+<script src="../../js/script.js"></script>
+
+<script type="module">
+  const mermaidSyntax = /^(?:architecture-beta|block-beta|C4Context|C4Container|C4Component|C4Deployment|classDiagram|erDiagram|flowchart|gantt|gitGraph|journey|kanban|mindmap|packet-beta|pie|quadrantChart|requirementDiagram|sankey-beta|sequenceDiagram|stateDiagram(?:-v2)?|timeline|xychart-beta)\b/;
+  const mermaidBlocks = Array.from(document.querySelectorAll('figure.highlight'), (block) => {
+    const lines = block.querySelectorAll('.code .line');
+    const source = Array.from(lines, (line) => line.textContent).join('\n').trim();
+
+    return { block, source };
+  }).filter(({ source }) => mermaidSyntax.test(source));
+
+  if (mermaidBlocks.length > 0) {
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    const diagrams = [];
+
+    mermaidBlocks.forEach(({ block, source }) => {
+      const diagram = document.createElement('div');
+
+      diagram.className = 'mermaid';
+      diagram.textContent = source;
+      block.replaceWith(diagram);
+      diagrams.push(diagram);
+    });
+
+    mermaid.initialize({ startOnLoad: false });
+    await mermaid.run({ nodes: diagrams });
+  }
+</script>
+
+
+
+  </div>
+</body>
+</html>
